@@ -121,7 +121,11 @@ def _clean_categorical_series(
     lowercase: bool = False,
 ) -> pd.Series:
     """Clean strings into a compact sorted Categorical in O(#unique) time and memory."""
-    cat_series = series if isinstance(series.dtype, pd.CategoricalDtype) else series.astype("category")
+    cat_series = (
+        series
+        if isinstance(series.dtype, pd.CategoricalDtype)
+        else series.astype("category")
+    )
     old_cats = cat_series.cat.categories
     old_codes = cat_series.cat.codes.to_numpy()
 

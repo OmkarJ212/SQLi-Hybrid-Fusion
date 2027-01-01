@@ -416,11 +416,172 @@ def test_cross_label_norm_hash_purge_drops_both_labels() -> None:
     assert set(clean_df["x_norm"]) == {"clean_benign", "1' or 1=1--"}
 
 
-@pytest.mark.skip(reason="Pending Step 2 implementation (src/sqli_fusion/features/lexical.py)")
 def test_oof_block_a_prevents_in_sample_leakage() -> None:
     """Verify D_train row counts exclude its own StratifiedGroupKFold group."""
+    import numpy as np
+    from sklearn.model_selection import StratifiedGroupKFold
+
+    from sqli_fusion.features.lexical import (
+        BlockALogOdds,
+        extract_oof_lexical_features,
+        tokenize_block_a,
+    )
+    from sqli_fusion.features.lexicons import V_SQL
+
+    unique_kw = "gtid_subset"
+    assert unique_kw in V_SQL
+
+    # Construct 6 balanced (query_template_id, attack_id) groups:
+    # - unique_kw appears ONLY in group ("tpl_unique", "atk_unique") (label=1).
+    # - All other groups use neutral single-token vocab members ("select" for mal, "http" for ben)
+    #   so the Laplace-only baseline for an unseen keyword in any balanced fold is cleanly tracked.
+    rows: list[dict[str, object]] = [
+        {
+            "x_raw": f"{unique_kw} {unique_kw} {unique_kw}",
+            "x_norm": f"{unique_kw} {unique_kw} {unique_kw}",
+            "label": 1,
+            "query_template_id": "tpl_unique",
+            "attack_id": "atk_unique",
+        },
+        {
+            "x_raw": unique_kw,
+            "x_norm": unique_kw,
+            "label": 1,
+            "query_template_id": "tpl_unique",
+            "attack_id": "atk_unique",
+        },
+    ]
+    for g_idx in range(1, 5):
+        rows.append(
+            {
+                "x_raw": "select",
+                "x_norm": "select",
+                "label": 1,
+                "query_template_id": f"tpl_m{g_idx}",
+                "attack_id": f"atk_m{g_idx}",
+            }
+        )
+    for g_idx in range(5):
+        rows.append(
+            {
+                "x_raw": "http",
+                "x_norm": "http",
+                "label": 0,
+                "query_template_id": f"tpl_b{g_idx}",
+                "attack_id": "",
+            }
+        )
+
+    train_df = pd.DataFrame(rows)
+    val_df = pd.DataFrame(
+        [
+            {
+                "x_raw": unique_kw,
+                "x_norm": unique_kw,
+                "label": 1,
+                "query_template_id": "tpl_val",
+                "attack_id": "atk_val",
+            }
+        ]
+    )
+
+    X_train_scaled, eval_X, scaler_stats = extract_oof_lexical_features(
+        train_df,
+        {"D_val": val_df},
+        n_folds=5,
+        seed=42,
+    )
+    assert X_train_scaled.shape == (len(train_df), 30)
+    assert X_train_scaled.dtype == np.float32
+    assert np.isfinite(X_train_scaled).all()
+
+    # Invert MaskedMeanStdTanhScaler on column 0 (f00_log_s_sql) for row 0
+    mean0 = float(scaler_stats["mean"][0])
+    std0 = float(scaler_stats["std"][0])
+    mask0 = float(scaler_stats["mask"][0])
+    sigma_floor = float(scaler_stats["sigma_floor"])
+    bound = float(scaler_stats["tanh_bound"])
+    assert mask0 == 1.0, "Expected f00_log_s_sql to be non-constant and unmasked"
+
+    def _invert_f00(scaled_val: float) -> float:
+        ratio = np.clip(float(scaled_val) / bound, -1.0 + 1e-7, 1.0 - 1e-7)
+        return math.atanh(ratio) * bound * max(std0, sigma_floor) + mean0
+
+    oof_row0_f00 = _invert_f00(float(X_train_scaled[0, 0]))
+    val_row0_f00 = _invert_f00(float(eval_X["D_val"][0, 0]))
+
+    # Recompute exact fold complement for row 0 under StratifiedGroupKFold
+    groups = (
+        train_df["query_template_id"].fillna("").astype(str)
+        + "|"
+        + train_df["attack_id"].fillna("").astype(str)
+    ).to_numpy()
+    labels = train_df["label"].to_numpy(dtype=np.int64)
+    all_tokens = [tokenize_block_a(s) for s in train_df["x_norm"].tolist()]
+    splitter = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)
+    target_tr_idx = None
+    for tr_idx, va_idx in splitter.split(np.zeros(len(train_df)), labels, groups):
+        if 0 in va_idx:
+            assert 1 in va_idx, "All rows of the same group must stay in the same fold"
+            target_tr_idx = tr_idx
+            break
+    assert target_tr_idx is not None
+
+    laplace_enc = BlockALogOdds().fit([all_tokens[i] for i in target_tr_idx], labels[target_tr_idx])
+    assert laplace_enc.c_mal_.get(unique_kw, 0) == 0
+    assert laplace_enc.c_ben_.get(unique_kw, 0) == 0
+    laplace_f00 = laplace_enc.transform_one(all_tokens[0])[0]
+
+    full_enc = BlockALogOdds().fit(all_tokens, labels)
+    assert full_enc.c_mal_[unique_kw] == 4
+    full_f00 = full_enc.transform_one(all_tokens[0])[0]
+
+    # OOF row matches the Laplace-only complement (zero contribution from its own group)
+    assert math.isclose(oof_row0_f00, laplace_f00, abs_tol=1e-5)
+    # Full-fit BlockALogOdds strictly includes the group's counts and differs from OOF
+    assert full_f00 > oof_row0_f00 + 0.05
+    # D_val uses the full-fit encoder
+    assert math.isclose(val_row0_f00, full_f00, abs_tol=1e-5)
 
 
-@pytest.mark.skip(reason="Pending Step 2 implementation (src/sqli_fusion/features/lexical.py)")
-def test_constant_feature_is_masked_not_crashing() -> None:
+def test_constant_feature_is_masked_not_crashing(caplog: pytest.LogCaptureFixture) -> None:
     """Verify sigma_j < 1e-6 logs and masks feature j to 0 without raising."""
+    import logging
+
+    import numpy as np
+
+    from sqli_fusion.features.lexical import MaskedMeanStdTanhScaler
+    from sqli_fusion.features.schema import EXPECTED_FEATURE_DIM, FEATURE_NAMES
+
+    rng = np.random.default_rng(42)
+    X_train = rng.normal(loc=0.0, scale=1.0, size=(32, EXPECTED_FEATURE_DIM)).astype(np.float64)
+    # Make one column all-zero and another column a non-zero constant
+    X_train[:, 5] = 0.0
+    X_train[:, 12] = 3.5
+
+    scaler = MaskedMeanStdTanhScaler()
+    with caplog.at_level(logging.WARNING, logger="sqli_fusion.features.lexical"):
+        X_scaled = scaler.fit_transform(X_train)
+
+    assert X_scaled.shape == (32, EXPECTED_FEATURE_DIM)
+    assert X_scaled.dtype == np.float32
+    assert np.isfinite(X_scaled).all()
+    assert scaler.mask_ is not None
+    assert scaler.mask_[5] == 0.0
+    assert scaler.mask_[12] == 0.0
+    assert np.all(X_scaled[:, 5] == 0.0)
+    assert np.all(X_scaled[:, 12] == 0.0)
+
+    warning_msgs = [rec.getMessage() for rec in caplog.records if rec.levelno == logging.WARNING]
+    assert any(FEATURE_NAMES[5] in msg for msg in warning_msgs)
+    assert any(FEATURE_NAMES[12] in msg for msg in warning_msgs)
+
+    # Out-of-distribution non-zero values on masked columns must still scale to identically 0.0
+    X_ood = rng.normal(loc=0.0, scale=1.0, size=(8, EXPECTED_FEATURE_DIM)).astype(np.float64)
+    X_ood[:, 5] = 999.0
+    X_ood[:, 12] = -123.45
+    X_ood_scaled = scaler.transform(X_ood)
+    assert X_ood_scaled.dtype == np.float32
+    assert np.isfinite(X_ood_scaled).all()
+    assert np.all(X_ood_scaled[:, 5] == 0.0)
+    assert np.all(X_ood_scaled[:, 12] == 0.0)

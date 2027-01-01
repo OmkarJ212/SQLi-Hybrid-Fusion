@@ -162,6 +162,102 @@ def _cmd_audit(args: argparse.Namespace) -> int:
     return 0
 
 
+def _fmt_probe_val(metrics: dict | None, key: str, *, as_pct: bool = False) -> str:
+    if not isinstance(metrics, dict) or key not in metrics:
+        return "n/a"
+    val = metrics[key]
+    if val is None:
+        return "n/a"
+    fval = float(val)
+    if fval != fval:  # NaN check without extra imports
+        return "n/a"
+    return f"{fval * 100:.2f}%" if as_pct else f"{fval:.4f}"
+
+
+def _cmd_probe(args: argparse.Namespace) -> int:
+    cfg = load_config(Path(args.config_dir) if args.config_dir else None)
+    validate_config(cfg)
+
+    seeds = [int(s) for s in (args.seed if args.seed else cfg.training["seeds"])]
+    desc_seed = int(cfg.training.get("descriptive_seed", 42))
+    fast_folds = [str(f) for f in cfg.data["lofo"]["fast_folds"]]
+
+    if args.dry_run:
+        planned = [
+            make_run_id("std", "B0b_CharTFIDF_LR", desc_seed),
+            make_run_id("std", "C2_B1_LightGBM", desc_seed),
+            *[make_run_id("std", "B1_Lexical_Only", s) for s in seeds],
+        ]
+        for fold in fast_folds:
+            proto = f"lofo_{fold}"
+            planned.extend(
+                [
+                    make_run_id(proto, "B0b_CharTFIDF_LR", desc_seed),
+                    make_run_id(proto, "C2_B1_LightGBM", desc_seed),
+                    make_run_id(proto, "B1_Lexical_Only", desc_seed),
+                ]
+            )
+        print(
+            f"[DRY RUN] Stage=probe seeds={seeds} force_recompute={args.force_recompute} "
+            f"lofo_folds={fast_folds}"
+        )
+        print(f"[DRY RUN] artifacts_dir={cfg.paths.artifacts_dir}")
+        print(f"[DRY RUN] manifests_dir={cfg.paths.manifests_dir}")
+        print(f"[DRY RUN] results_dir={cfg.paths.results_dir}")
+        print(f"[DRY RUN] Planned Stage-0 runs ({len(planned)}):")
+        for run_id in planned:
+            print(f"  - {run_id}")
+        return 0
+
+    # Lazy import keeps `check-config` / `status` free of torch & lightgbm dependencies.
+    from sqli_fusion.training.probe_runner import run_stage0_probe
+
+    result = run_stage0_probe(
+        cfg,
+        seeds=args.seed,
+        force_recompute=bool(args.force_recompute),
+    )
+    summary = result["summary_metrics"]
+    gate = result["gate_decision"]
+    outputs = result["outputs"]
+
+    print(f"Step 2 Stage-0 Empirical Difficulty Probe Complete | Verdict: {gate['verdict']}")
+    print(f"  Decision JSON: {outputs['stage0_decision_json']}")
+    print(f"  Probe Report:  {outputs['stage0_probe_md']}")
+    print(f"  Per-Tamper:    {outputs['stage0_per_tamper_csv']}")
+
+    print("\nStandard OOD PR-AUC & Hard-Negative FPR (@ frozen D_val tau*):")
+    print(
+        f"  {'Model':<20} {'D_val':>8} {'Tamper':>8} {'Domain':>8} {'DblOOD':>8} {'HN_FPR':>9}"
+    )
+    for model_id in ("B0b_CharTFIDF_LR", "C2_B1_LightGBM", "B1_Lexical_Only"):
+        std = summary.get(model_id, {}).get("standard", {})
+        print(
+            f"  {model_id:<20} "
+            f"{_fmt_probe_val(std.get('D_val'), 'pr_auc'):>8} "
+            f"{_fmt_probe_val(std.get('T_unseen_tamper'), 'pr_auc'):>8} "
+            f"{_fmt_probe_val(std.get('T_unseen_domain'), 'pr_auc'):>8} "
+            f"{_fmt_probe_val(std.get('T_double_ood'), 'pr_auc'):>8} "
+            f"{_fmt_probe_val(std.get('T_hard_neg'), 'overall_fpr', as_pct=True):>9}"
+        )
+
+    print("\nLOFO PR-AUC (Seed 42):")
+    fold_hdr = " ".join(f"{f:>8}" for f in fast_folds)
+    print(f"  {'Model':<20} {fold_hdr}")
+    for model_id in ("B0b_CharTFIDF_LR", "C2_B1_LightGBM", "B1_Lexical_Only"):
+        lofo = summary.get(model_id, {}).get("lofo", {})
+        vals = " ".join(f"{_fmt_probe_val(lofo.get(f), 'pr_auc'):>8}" for f in fast_folds)
+        print(f"  {model_id:<20} {vals}")
+
+    print(
+        f"\nGate 2 Verdict: {gate['verdict']} "
+        f"(promote_lofo_and_hard_neg={gate['promote_lofo_and_hard_neg']}, "
+        f"stop_and_simplify={gate['stop_and_simplify']}, "
+        f"recommended_endpoint_1={gate['recommended_endpoint_1']})"
+    )
+    return 0
+
+
 def _resolve_train_plan(args: argparse.Namespace, seeds_default: list[int]) -> list[str]:
     cfg_models = args.models if args.models else SUITE_TRAINING_MODELS[args.suite]
     seeds = args.seed if args.seed else (
@@ -226,6 +322,11 @@ def build_parser() -> argparse.ArgumentParser:
 
     probe_p = sub.add_parser("probe", help="Step 2: OOF lexical features and Stage-0 probe.")
     probe_p.add_argument("--seed", type=int, action="append", default=None)
+    probe_p.add_argument(
+        "--force-recompute",
+        action="store_true",
+        help="Re-extract OOF lexical features even if cached arrays exist.",
+    )
     probe_p.add_argument("--dry-run", action="store_true")
 
     train_p = sub.add_parser("train", help="Step 3–4: Train neural/hybrid model suites.")
@@ -259,8 +360,9 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _cmd_status(args)
     if args.command == "audit":
         return _cmd_audit(args)
+    if args.command == "probe":
+        return _cmd_probe(args)
     stage_steps = {
-        "probe": "Step 2",
         "train": "Step 3–4",
         "evaluate": "Step 5",
         "figures": "Step 6",
