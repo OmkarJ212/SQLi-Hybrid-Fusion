@@ -1,0 +1,201 @@
+domain,query_template_id,attack_id,attack_technique,attack_stage,attack_status,tamper_method,x_raw,x_norm,len_x_norm
+A_OurAirports,airport-U10,boolean-108,boolean,recon,success,multiplespaces, MN42 MN42 MN42 MN42 ,mn42 mn42 mn42 mn42,19
+A_OurAirports,airport-U10,boolean-108,boolean,recon,success,multiplespaces, MN42 MN42 MN42 MN42 ,mn42 mn42 mn42 mn42,19
+A_OurAirports,airport-U10,boolean-108,boolean,recon,success,multiplespaces, SS3U SS3U SS3U SS3U ,ss3u ss3u ss3u ss3u,19
+A_OurAirports,airport-S10,boolean-210,boolean,recon,success,equaltolike, 0D6 0D6 ,0d6 0d6,7
+A_OurAirports,airport-S17,boolean-240,boolean,recon,failure,space2comment, 7NC4 7NC4 7NC4 ,7nc4 7nc4 7nc4,14
+A_OurAirports,airport-S17,boolean-240,boolean,recon,failure,multiplespaces, WT90 WT90 WT90 ,wt90 wt90 wt90,14
+A_OurAirports,airport-U10,boolean-108,boolean,recon,success,multiplespaces, SAAN SAAN SAAN SAAN ,saan saan saan saan,19
+A_OurAirports,airport-U10,boolean-108,boolean,recon,success,multiplespaces, SAAN SAAN SAAN SAAN ,saan saan saan saan,19
+A_OurAirports,airport-U10,boolean-108,boolean,recon,success,multiplespaces, ND86 ND86 ND86 ND86 ,nd86 nd86 nd86 nd86,19
+A_OurAirports,airport-U10,boolean-108,boolean,recon,success,commentbeforeparentheses, FD92 FD92 FD92 FD92 ,fd92 fd92 fd92 fd92,19
+A_OurAirports,airport-S10,boolean-210,boolean,recon,success,equaltolike," SJTE, SSZU SJTE, SSZU ","sjte, sszu sjte, sszu",21
+A_OurAirports,airport-S10,boolean-210,boolean,recon,success,equaltolike," SJTE, SSZU SJTE, SSZU ","sjte, sszu sjte, sszu",21
+A_OurAirports,airport-S10,boolean-210,boolean,recon,success,equaltolike," SJTE, SSZU SJTE, SSZU ","sjte, sszu sjte, sszu",21
+A_OurAirports,airport-U10,boolean-108,boolean,recon,success,commentbeforeparentheses, DIBU DIBU DIBU DIBU ,dibu dibu dibu dibu,19
+A_OurAirports,airport-U10,boolean-108,boolean,recon,success,commentbeforeparentheses, DIBU DIBU DIBU DIBU ,dibu dibu dibu dibu,19
+A_OurAirports,airport-S2,boolean-162,boolean,recon,failure,lowercase, 5148.0 5148.0,5148.0 5148.0,13
+A_OurAirports,airport-S2,boolean-162,boolean,recon,failure,lowercase, 5148.0 5148.0,5148.0 5148.0,13
+A_OurAirports,airport-S2,boolean-162,boolean,recon,failure,lowercase, 422.0 422.0,422.0 422.0,11
+A_OurAirports,airport-S10,boolean-210,boolean,recon,success,equaltolike, DE33 DE33 ,de33 de33,9
+A_OurAirports,airport-S10,boolean-210,boolean,recon,success,equaltolike, DE33 DE33 ,de33 de33,9
+A_OurAirports,airport-U10,boolean-108,boolean,recon,success,randomcase, LOLD LOLD LOLD LOLD ,lold lold lold lold,19
+A_OurAirports,airport-U10,boolean-108,boolean,recon,success,randomcase, LUBM LUBM LUBM LUBM ,lubm lubm lubm lubm,19
+A_OurAirports,airport-U10,boolean-108,boolean,recon,success,randomcase, LUBM LUBM LUBM LUBM ,lubm lubm lubm lubm,19
+A_OurAirports,airport-S2,boolean-162,boolean,recon,failure,lowercase, 11.0 11.0,11.0 11.0,9
+A_OurAirports,airport-S2,boolean-162,boolean,recon,failure,lowercase, 11.0 11.0,11.0 11.0,9
+A_OurAirports,airport-S2,boolean-162,boolean,recon,failure,lowercase, 11.0 11.0,11.0 11.0,9
+A_OurAirports,airport-S10,boolean-210,boolean,recon,success,equaltolike, Admington Admington ,admington admington,19
+A_OurAirports,airport-U10,boolean-108,boolean,recon,success,randomcase, SHIS SHIS SHIS SHIS ,shis shis shis shis,19
+A_OurAirports,airport-S17,boolean-240,boolean,recon,failure,multiplespaces, SDHM SDHM SDHM ,sdhm sdhm sdhm,14
+A_OurAirports,airport-S17,boolean-240,boolean,recon,failure,multiplespaces, SDHM SDHM SDHM ,sdhm sdhm sdhm,14
+A_OurAirports,airport-S2,boolean-162,boolean,recon,failure,lowercase, 137.0 137.0,137.0 137.0,11
+A_OurAirports,airport-U10,boolean-108,boolean,recon,success,randomcase, UBBL UBBL UBBL UBBL ,ubbl ubbl ubbl ubbl,19
+A_OurAirports,airport-U10,boolean-108,boolean,recon,success,randomcase, ZSPD ZSPD ZSPD ZSPD ,zspd zspd zspd zspd,19
+A_OurAirports,airport-S17,error-241,error,recon,success,randomcase, 2TE3 2TE3 2TE3 ,2te3 2te3 2te3,14
+A_OurAirports,airport-U10,error-109,error,recon,success,multiplespaces, KETB KETB KETB KETB ,ketb ketb ketb ketb,19
+A_OurAirports,airport-S17,error-241,error,recon,success,commentbeforeparentheses, SSIO SSIO SSIO ,ssio ssio ssio,14
+A_OurAirports,airport-S17,error-241,error,recon,success,commentbeforeparentheses, SSIO SSIO SSIO ,ssio ssio ssio,14
+A_OurAirports,airport-S17,error-241,error,recon,success,commentbeforeparentheses, SSIO SSIO SSIO ,ssio ssio ssio,14
+A_OurAirports,airport-S2,error-163,error,recon,success,multiplespaces, 2950.0 2950.0,2950.0 2950.0,13
+A_OurAirports,airport-S10,error-211,error,recon,success,commentbeforeparentheses," SDYM, QGB SDYM, QGB ","sdym, qgb sdym, qgb",19
+A_OurAirports,airport-S17,error-241,error,recon,success,commentbeforeparentheses, SWDI SWDI SWDI ,swdi swdi swdi,14
+A_OurAirports,airport-S17,error-241,error,recon,success,commentbeforeparentheses, SWDI SWDI SWDI ,swdi swdi swdi,14
+A_OurAirports,airport-S2,error-163,error,recon,success,multiplespaces, 1345.0 1345.0,1345.0 1345.0,13
+A_OurAirports,airport-S10,error-211,error,recon,success,commentbeforeparentheses," SDGR, SP0074 SDGR, SP0074 ","sdgr, sp0074 sdgr, sp0074",25
+A_OurAirports,airport-S10,error-211,error,recon,success,commentbeforeparentheses," SDGR, SP0074 SDGR, SP0074 ","sdgr, sp0074 sdgr, sp0074",25
+A_OurAirports,airport-S10,error-211,error,recon,success,commentbeforeparentheses," SDGR, SP0074 SDGR, SP0074 ","sdgr, sp0074 sdgr, sp0074",25
+A_OurAirports,airport-S10,error-211,error,recon,success,commentbeforeparentheses," SDGR, SP0074 SDGR, SP0074 ","sdgr, sp0074 sdgr, sp0074",25
+A_OurAirports,airport-S10,error-211,error,recon,success,commentbeforeparentheses, 65VA 65VA ,65va 65va,9
+A_OurAirports,airport-U10,error-109,error,recon,success,space2comment, WBKA WBKA WBKA WBKA ,wbka wbka wbka wbka,19
+A_OurAirports,airport-U10,error-109,error,recon,success,space2comment, WBKA WBKA WBKA WBKA ,wbka wbka wbka wbka,19
+A_OurAirports,airport-U10,error-109,error,recon,success,space2mysqlblank, VOWA VOWA VOWA VOWA ,vowa vowa vowa vowa,19
+A_OurAirports,airport-S17,error-241,error,recon,success,commentbeforeparentheses, 30ID 30ID 30ID ,30id 30id 30id,14
+A_OurAirports,airport-I7,error-37,error,recon,success,randomcase, HM Cayman Islands AF ,hm cayman islands af,20
+A_OurAirports,airport-S10,error-211,error,recon,success,commentbeforeparentheses, SDXY SDXY ,sdxy sdxy,9
+A_OurAirports,airport-S10,error-211,error,recon,success,commentbeforeparentheses," E71, 20AZ E71, 20AZ ","e71, 20az e71, 20az",19
+A_OurAirports,airport-S10,error-211,error,recon,success,commentbeforeparentheses," E71, 20AZ E71, 20AZ ","e71, 20az e71, 20az",19
+A_OurAirports,airport-U10,error-109,error,recon,success,space2mysqlblank, EICN EICN EICN EICN ,eicn eicn eicn eicn,19
+A_OurAirports,airport-U10,error-109,error,recon,success,space2mysqlblank, EICN EICN EICN EICN ,eicn eicn eicn eicn,19
+A_OurAirports,airport-U10,error-109,error,recon,success,space2mysqlblank, EICN EICN EICN EICN ,eicn eicn eicn eicn,19
+A_OurAirports,airport-S10,error-211,error,recon,success,commentbeforeparentheses, SIAG SIAG ,siag siag,9
+A_OurAirports,airport-U10,error-109,error,recon,success,space2mysqlblank, CEH5 CEH5 CEH5 CEH5 ,ceh5 ceh5 ceh5 ceh5,19
+A_OurAirports,airport-S17,error-241,error,recon,success,randomcase, 0T7 0T7 0T7 ,0t7 0t7 0t7,11
+A_OurAirports,airport-U10,error-109,error,recon,success,space2comment, YACS YACS YACS YACS ,yacs yacs yacs yacs,19
+A_OurAirports,airport-S2,error-163,error,recon,success,multiplespaces, 354.0 354.0,354.0 354.0,11
+A_OurAirports,airport-U10,error-109,error,recon,success,multiplespaces, YERA YERA YERA YERA ,yera yera yera yera,19
+A_OurAirports,airport-U10,error-109,error,recon,success,multiplespaces, YERA YERA YERA YERA ,yera yera yera yera,19
+A_OurAirports,airport-U10,error-109,error,recon,success,multiplespaces, YERA YERA YERA YERA ,yera yera yera yera,19
+A_OurAirports,airport-U10,error-109,error,recon,success,multiplespaces, YERA YERA YERA YERA ,yera yera yera yera,19
+A_OurAirports,airport-S17,error-241,error,recon,success,commentbeforeparentheses, Mukho Mukho Mukho ,mukho mukho mukho,17
+A_OurAirports,airport-S17,error-241,error,recon,success,commentbeforeparentheses, Mukho Mukho Mukho ,mukho mukho mukho,17
+A_OurAirports,airport-S17,error-241,error,recon,success,commentbeforeparentheses, Oil  Oil  Oil  ,oil oil oil,11
+A_OurAirports,airport-U10,error-109,error,recon,success,space2mysqlblank, 97NC 97NC 97NC 97NC ,97nc 97nc 97nc 97nc,19
+A_OurAirports,airport-U10,error-109,error,recon,success,space2mysqlblank, 97NC 97NC 97NC 97NC ,97nc 97nc 97nc 97nc,19
+A_OurAirports,airport-U10,error-109,error,recon,success,space2comment, OR90 OR90 OR90 OR90 ,or90 or90 or90 or90,19
+A_OurAirports,airport-S2,error-163,error,recon,success,multiplespaces, 1792.0 1792.0,1792.0 1792.0,13
+A_OurAirports,airport-S2,error-163,error,recon,success,multiplespaces, 831.0 831.0,831.0 831.0,11
+A_OurAirports,airport-S2,error-163,error,recon,success,multiplespaces, 145.0 145.0,145.0 145.0,11
+A_OurAirports,airport-S2,error-163,error,recon,success,multiplespaces, 145.0 145.0,145.0 145.0,11
+A_OurAirports,airport-S10,inline-215,inline,recon,failure,commentbeforeparentheses, SJBH SJBH ,sjbh sjbh,9
+A_OurAirports,airport-U10,stacked-111,stacked,recon,success,lowercase, CCF6 CCF6 CCF6 CCF6 ,ccf6 ccf6 ccf6 ccf6,19
+A_OurAirports,airport-S20,stacked-255,stacked,recon,failure,equaltolike, AS Mongolia 2 ,as mongolia 2,13
+A_OurAirports,airport-S17,stacked-243,stacked,recon,success,commentbeforeparentheses, 11OK 11OK 11OK ,11ok 11ok 11ok,14
+A_OurAirports,airport-S2,stacked-165,stacked,recon,failure,commentbeforeparentheses, 5180.0 5180.0,5180.0 5180.0,13
+A_OurAirports,airport-U10,stacked-111,stacked,recon,success,space2comment, 16KS 16KS 16KS 16KS ,16ks 16ks 16ks 16ks,19
+A_OurAirports,airport-S2,stacked-165,stacked,recon,failure,commentbeforeparentheses, 130.0 130.0,130.0 130.0,11
+A_OurAirports,airport-S2,stacked-165,stacked,recon,failure,commentbeforeparentheses, 130.0 130.0,130.0 130.0,11
+A_OurAirports,airport-S2,stacked-165,stacked,recon,failure,commentbeforeparentheses, 3001.0 3001.0,3001.0 3001.0,13
+A_OurAirports,airport-S10,stacked-213,stacked,recon,success,commentbeforeparentheses, F91 F91 ,f91 f91,7
+A_OurAirports,airport-S10,stacked-213,stacked,recon,success,commentbeforeparentheses, F91 F91 ,f91 f91,7
+A_OurAirports,airport-D3,stacked-129,stacked,recon,success,space2comment, Axum Airport 9AR0 ,axum airport 9ar0,17
+A_OurAirports,airport-U10,stacked-111,stacked,recon,success,lowercase, 57MA 57MA 57MA 57MA ,57ma 57ma 57ma 57ma,19
+A_OurAirports,airport-U7,stacked-93,stacked,recon,success,lowercase, Jacobs Well TF ,jacobs well tf,14
+A_OurAirports,airport-S10,stacked-213,stacked,recon,success,commentbeforeparentheses, FM2 FM2 ,fm2 fm2,7
+A_OurAirports,airport-S10,stacked-213,stacked,recon,success,commentbeforeparentheses, Sewart AFB Sewart AFB ,sewart afb sewart afb,21
+A_OurAirports,airport-S10,stacked-213,stacked,recon,success,commentbeforeparentheses, Sewart AFB Sewart AFB ,sewart afb sewart afb,21
+A_OurAirports,airport-U7,stacked-93,stacked,recon,success,randomcase, Abuja MEY ,abuja mey,9
+A_OurAirports,airport-U5,stacked-81,stacked,recon,success,multiplespaces, RDO K8T8 ,rdo k8t8,8
+A_OurAirports,airport-S10,stacked-213,stacked,recon,success,commentbeforeparentheses, SSHI SSHI ,sshi sshi,9
+A_OurAirports,airport-S10,stacked-213,stacked,recon,success,commentbeforeparentheses, SSHI SSHI ,sshi sshi,9
+A_OurAirports,airport-U10,stacked-111,stacked,recon,success,lowercase, SIDV SIDV SIDV SIDV ,sidv sidv sidv sidv,19
+A_OurAirports,airport-S11,stacked-219,stacked,recon,success,space2comment, LV 79.0,lv 79.0,7
+A_OurAirports,airport-S11,stacked-219,stacked,recon,success,commentbeforeparentheses, IT 2326.0,it 2326.0,9
+A_OurAirports,airport-S17,stacked-243,stacked,recon,success,space2mysqlblank, SIKU SIKU SIKU ,siku siku siku,14
+A_OurAirports,airport-U10,stacked-111,stacked,recon,success,space2comment, 4LA7 4LA7 4LA7 4LA7 ,4la7 4la7 4la7 4la7,19
+A_OurAirports,airport-S2,stacked-165,stacked,recon,failure,commentbeforeparentheses, 266.0 266.0,266.0 266.0,11
+A_OurAirports,airport-U10,stacked-111,stacked,recon,success,space2comment, KACY KACY KACY KACY ,kacy kacy kacy kacy,19
+A_OurAirports,airport-U10,stacked-111,stacked,recon,success,space2comment, KACY KACY KACY KACY ,kacy kacy kacy kacy,19
+A_OurAirports,airport-U2,stacked-69,stacked,recon,success,lowercase, Outing CN ,outing cn,9
+A_OurAirports,airport-U10,stacked-111,stacked,recon,success,lowercase, SSEF SSEF SSEF SSEF ,ssef ssef ssef ssef,19
+A_OurAirports,airport-S2,time-166,time,recon,failure,space2mysqlblank, 115.0 115.0,115.0 115.0,11
+A_OurAirports,airport-S2,time-166,time,recon,failure,space2mysqlblank, 2174.0 2174.0,2174.0 2174.0,13
+A_OurAirports,airport-S20,time-256,time,recon,success,equaltolike, KG Ireland 3 ,kg ireland 3,12
+A_OurAirports,airport-U7,time-94,time,recon,success,equaltolike, Hay KLH ,hay klh,7
+A_OurAirports,airport-S4,time-178,time,recon,success,multiplespaces, 44NR 4M0 ,44nr 4m0,8
+A_OurAirports,airport-S2,time-166,time,recon,failure,space2mysqlblank, 5252.0 5252.0,5252.0 5252.0,13
+A_OurAirports,airport-S2,time-166,time,recon,failure,space2mysqlblank, 531.0 531.0,531.0 531.0,11
+A_OurAirports,airport-S2,time-166,time,recon,failure,space2mysqlblank, 531.0 531.0,531.0 531.0,11
+A_OurAirports,airport-S2,time-166,time,recon,failure,space2mysqlblank, 531.0 531.0,531.0 531.0,11
+A_OurAirports,airport-S17,time-244,time,recon,success,multiplespaces, AU3 AU3 AU3 ,au3 au3 au3,11
+A_OurAirports,airport-S17,time-244,time,recon,success,multiplespaces, AU3 AU3 AU3 ,au3 au3 au3,11
+A_OurAirports,airport-S17,time-244,time,recon,success,multiplespaces, AU3 AU3 AU3 ,au3 au3 au3,11
+A_OurAirports,airport-S10,time-214,time,recon,success,randomcase, SNVQ SNVQ ,snvq snvq,9
+A_OurAirports,airport-U10,time-112,time,recon,success,randomcase, K4P3 K4P3 K4P3 K4P3 ,k4p3 k4p3 k4p3 k4p3,19
+A_OurAirports,airport-S2,time-166,time,recon,failure,space2mysqlblank, 38.0 38.0,38.0 38.0,9
+A_OurAirports,airport-U1,time-64,time,recon,success,randomcase, Bliznyuki Air Base UROD ,bliznyuki air base urod,23
+A_OurAirports,airport-U10,time-112,time,recon,success,commentbeforeparentheses, 26NY 26NY 26NY 26NY ,26ny 26ny 26ny 26ny,19
+A_OurAirports,airport-U10,time-112,time,recon,success,randomcase, 4FL1 4FL1 4FL1 4FL1 ,4fl1 4fl1 4fl1 4fl1,19
+A_OurAirports,airport-U10,time-112,time,recon,success,randomcase, 1W3 1W3 1W3 1W3 ,1w3 1w3 1w3 1w3,15
+A_OurAirports,airport-U10,time-112,time,recon,success,randomcase, 1W3 1W3 1W3 1W3 ,1w3 1w3 1w3 1w3,15
+A_OurAirports,airport-S2,time-166,time,recon,failure,space2mysqlblank, 1987.0 1987.0,1987.0 1987.0,13
+A_OurAirports,airport-S17,time-244,time,recon,success,space2mysqlblank, SINN SINN SINN ,sinn sinn sinn,14
+A_OurAirports,airport-U10,time-112,time,recon,success,randomcase, 8ND4 8ND4 8ND4 8ND4 ,8nd4 8nd4 8nd4 8nd4,19
+A_OurAirports,airport-S10,time-214,time,recon,success,randomcase, Museum Pad Museum Pad ,museum pad museum pad,21
+A_OurAirports,airport-S10,time-214,time,recon,success,randomcase, Museum Pad Museum Pad ,museum pad museum pad,21
+A_OurAirports,airport-S10,time-214,time,recon,success,randomcase, Museum Pad Museum Pad ,museum pad museum pad,21
+A_OurAirports,airport-S10,time-214,time,recon,success,randomcase, NL3 NL3 ,nl3 nl3,7
+A_OurAirports,airport-S10,time-214,time,recon,success,randomcase, KH2 KH2 ,kh2 kh2,7
+A_OurAirports,airport-U10,time-112,time,recon,success,randomcase, AGOB AGOB AGOB AGOB ,agob agob agob agob,19
+A_OurAirports,airport-U10,time-112,time,recon,success,lowercase, KTZR KTZR KTZR KTZR ,ktzr ktzr ktzr ktzr,19
+A_OurAirports,airport-U10,time-112,time,recon,success,lowercase, YXWT YXWT YXWT YXWT ,yxwt yxwt yxwt yxwt,19
+A_OurAirports,airport-I7,time-40,time,recon,success,sleep2getlock, KE Switzerland EU ,ke switzerland eu,17
+A_OurAirports,airport-U2,time-70,time,recon,success,lowercase, Reserva CN ,reserva cn,10
+A_OurAirports,airport-S2,time-166,time,recon,failure,space2mysqlblank, 300.0 300.0,300.0 300.0,11
+A_OurAirports,airport-S2,time-166,time,recon,failure,space2mysqlblank, 300.0 300.0,300.0 300.0,11
+A_OurAirports,airport-S4,time-178,time,recon,success,space2mysqlblank, 63CN 2TE4 ,63cn 2te4,9
+A_OurAirports,airport-U7,time-94,time,recon,success,equaltolike, Ziguinchor 2K ,ziguinchor 2k,13
+A_OurAirports,airport-D3,time-130,time,recon,success,lowercase, Bjorli Airfield PJ5 ,bjorli airfield pj5,19
+A_OurAirports,airport-S2,time-166,time,recon,failure,space2mysqlblank, 2769.0 2769.0,2769.0 2769.0,13
+A_OurAirports,airport-S2,time-166,time,recon,failure,space2mysqlblank, 1799.0 1799.0,1799.0 1799.0,13
+A_OurAirports,airport-U10,union-110,union,recon,failure,commentbeforeparentheses, 45WY 45WY 45WY 45WY ,45wy 45wy 45wy 45wy,19
+A_OurAirports,airport-S17,union-242,union,recon,failure,randomcase, BA9 BA9 BA9 ,ba9 ba9 ba9,11
+A_OurAirports,airport-S17,union-242,union,recon,failure,randomcase, Xaafuun Xaafuun Xaafuun ,xaafuun xaafuun xaafuun,23
+A_OurAirports,airport-U10,union-110,union,recon,failure,sleep2getlock, OI76 OI76 OI76 OI76 ,oi76 oi76 oi76 oi76,19
+A_OurAirports,airport-S10,union-212,union,recon,success,commentbeforeparentheses, 80WA 80WA ,80wa 80wa,9
+A_OurAirports,airport-U10,union-110,union,recon,failure,sleep2getlock, KSTK KSTK KSTK KSTK ,kstk kstk kstk kstk,19
+A_OurAirports,airport-S17,union-242,union,recon,failure,equaltolike, 9J1 9J1 9J1 ,9j1 9j1 9j1,11
+A_OurAirports,airport-U10,union-110,union,recon,failure,multiplespaces, EDPD EDPD EDPD EDPD ,edpd edpd edpd edpd,19
+A_OurAirports,airport-U10,union-110,union,recon,failure,multiplespaces, EDPD EDPD EDPD EDPD ,edpd edpd edpd edpd,19
+A_OurAirports,airport-U10,union-110,union,recon,failure,multiplespaces, EDPD EDPD EDPD EDPD ,edpd edpd edpd edpd,19
+A_OurAirports,airport-S2,union-164,union,recon,failure,space2mysqlblank, 230.0 230.0,230.0 230.0,11
+A_OurAirports,airport-S2,union-164,union,recon,failure,space2mysqlblank, 230.0 230.0,230.0 230.0,11
+A_OurAirports,airport-U10,union-110,union,recon,failure,commentbeforeparentheses, SLMB SLMB SLMB SLMB ,slmb slmb slmb slmb,19
+A_OurAirports,airport-U10,union-110,union,recon,failure,multiplespaces, 9MO0 9MO0 9MO0 9MO0 ,9mo0 9mo0 9mo0 9mo0,19
+A_OurAirports,airport-S17,union-242,union,recon,failure,randomcase, Reck Reck Reck ,reck reck reck,14
+B_Sakila,sakila-S9,boolean-48,boolean,recon,success,lowercase, England England England ,england england england,23
+B_Sakila,sakila-S9,boolean-48,boolean,recon,success,lowercase, England England England ,england england england,23
+B_Sakila,sakila-S9,error-49,error,recon,success,multiplespaces, Masqat Masqat Masqat ,masqat masqat masqat,20
+B_Sakila,sakila-S9,error-49,error,recon,success,randomcase, Nghe An Nghe An Nghe An ,nghe an nghe an nghe an,23
+B_Sakila,sakila-S9,error-49,error,recon,success,randomcase, Ivanovo Ivanovo Ivanovo ,ivanovo ivanovo ivanovo,23
+B_Sakila,sakila-S9,error-49,error,recon,success,randomcase, Ivanovo Ivanovo Ivanovo ,ivanovo ivanovo ivanovo,23
+B_Sakila,sakila-S9,error-49,error,recon,success,randomcase, Ivanovo Ivanovo Ivanovo ,ivanovo ivanovo ivanovo,23
+B_Sakila,sakila-S9,inline-53,inline,recon,failure,sleep2getlock, Masqat Masqat Masqat ,masqat masqat masqat,20
+B_Sakila,sakila-U3,stacked-129,stacked,recon,failure,commentbeforeparentheses, HLMd6goBh7xg94HMZfLU 1,hlmd6gobh7xg94hmzflu 1,22
+B_Sakila,sakila-U3,stacked-129,stacked,recon,failure,commentbeforeparentheses, HLMd6goBh7xg94HMZfLU 1,hlmd6gobh7xg94hmzflu 1,22
+B_Sakila,sakila-S4,stacked-21,stacked,recon,success,commentbeforeparentheses, 602 231 ,602 231,7
+B_Sakila,sakila-S9,stacked-51,stacked,recon,success,equaltolike, Aden Aden Aden ,aden aden aden,14
+B_Sakila,sakila-S9,time-52,time,recon,success,multiplespaces, Córdoba Córdoba Córdoba ,córdoba córdoba córdoba,23
+B_Sakila,sakila-S9,time-52,time,recon,success,multiplespaces, Córdoba Córdoba Córdoba ,córdoba córdoba córdoba,23
+B_Sakila,sakila-S9,time-52,time,recon,success,multiplespaces, Taipei Taipei Taipei ,taipei taipei taipei,20
+B_Sakila,sakila-S9,time-52,time,recon,success,sleep2getlock, Ivanovo Ivanovo Ivanovo ,ivanovo ivanovo ivanovo,23
+B_Sakila,sakila-S9,union-50,union,recon,success,space2mysqlblank, Denizli Denizli Denizli ,denizli denizli denizli,23
+B_Sakila,sakila-S9,union-50,union,recon,success,space2mysqlblank, Kirov Kirov Kirov ,kirov kirov kirov,17
+C_AdventureWorks,AW-U2,boolean-180,boolean,recon,success,space2comment, 3578.2700 912,3578.2700 912,13
+C_AdventureWorks,AW-U14,error-253,error,recon,success,sleep2getlock, 268 482 2,268 482 2,9
+C_AdventureWorks,AW-D7,inline-155,inline,recon,failure,randomcase, 11707 13195,11707 13195,11
+C_AdventureWorks,AW-U2,stacked-183,stacked,recon,success,space2mysqlblank, 196.9200 411,196.9200 411,12
+C_AdventureWorks,AW-D7,stacked-153,stacked,recon,success,equaltolike, 15930 16284,15930 16284,11
+C_AdventureWorks,AW-U19,time-280,time,recon,success,equaltolike, Leipzig 95501 11433,leipzig 95501 11433,19
+C_AdventureWorks,AW-D7,time-154,time,recon,success,space2mysqlblank, 12778 9053,12778 9053,10
+C_AdventureWorks,AW-I10,union-326,union,recon,failure,multiplespaces, 462 1437 2 ,462 1437 2,10
+D_OracleHR,OHR-U5,boolean-132,boolean,recon,success,space2comment, PU_CLERK 6200.00 100 155,pu_clerk 6200.00 100 155,24
+D_OracleHR,OHR-U5,error-133,error,recon,success,equaltolike, PU_CLERK 12008.00 140 192,pu_clerk 12008.00 140 192,25
+D_OracleHR,OHR-I4,inline-161,inline,recon,success,space2comment, 130 Executive 100 2400 ,130 executive 100 2400,22
+D_OracleHR,OHR-U5,stacked-135,stacked,recon,success,randomcase, FI_MGR 6500.00 230 106,fi_mgr 6500.00 230 106,22
+D_OracleHR,OHR-U5,stacked-135,stacked,recon,success,space2comment, MK_MAN 4800.00 250 193,mk_man 4800.00 250 193,22
+D_OracleHR,OHR-U5,stacked-135,stacked,recon,success,space2comment, MK_MAN 5800.00 90 137,mk_man 5800.00 90 137,21
+D_OracleHR,OHR-U5,time-136,time,recon,success,randomcase, FI_ACCOUNT 7200.00 50 153,fi_account 7200.00 50 153,25
+D_OracleHR,OHR-I4,time-160,time,recon,success,randomcase, 250 Executive 201 2500 ,250 executive 201 2500,22
+D_OracleHR,OHR-S14,time-82,time,recon,failure,space2mysqlblank, Harrison 11000.00,harrison 11000.00,17
+D_OracleHR,OHR-U5,union-134,union,recon,failure,lowercase, AC_MGR 8800.00 50 108,ac_mgr 8800.00 50 108,21

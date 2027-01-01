@@ -1,0 +1,103 @@
+{
+  "config_hash": "a952eee6f1a79e9f1d084f6a8af3dfc87af2f572a78d5c8a54378ecd1703abe6",
+  "created_at": "2027-01-01T09:05:00+00:00",
+  "non_trivial_tampers": [
+    "commentbeforeparentheses",
+    "equaltolike",
+    "sleep2getlock",
+    "space2comment",
+    "space2mysqlblank"
+  ],
+  "none_row_count": 0,
+  "per_tamper": {
+    "commentbeforeparentheses": {
+      "case_ws_only_diff_rate": 0.993296,
+      "erasure_rate": 0.225413,
+      "exact_none_hash_match_rate": 0.0,
+      "global_none_hash_match_rate": 0.0,
+      "pct_or_ws_case_erased_rate": 0.225413,
+      "rfc_decode_only_rate": 0.0,
+      "row_count": 13127,
+      "trivial_rfc_canonicalized": false
+    },
+    "equaltolike": {
+      "case_ws_only_diff_rate": 0.994341,
+      "erasure_rate": 0.272252,
+      "exact_none_hash_match_rate": 0.0,
+      "global_none_hash_match_rate": 0.0,
+      "pct_or_ws_case_erased_rate": 0.272252,
+      "rfc_decode_only_rate": 0.0,
+      "row_count": 67500,
+      "trivial_rfc_canonicalized": false
+    },
+    "lowercase": {
+      "case_ws_only_diff_rate": 0.995371,
+      "erasure_rate": 0.878822,
+      "exact_none_hash_match_rate": 0.0,
+      "global_none_hash_match_rate": 0.0,
+      "pct_or_ws_case_erased_rate": 0.878822,
+      "rfc_decode_only_rate": 0.0,
+      "row_count": 82309,
+      "trivial_rfc_canonicalized": true
+    },
+    "multiplespaces": {
+      "case_ws_only_diff_rate": 0.999344,
+      "erasure_rate": 0.880555,
+      "exact_none_hash_match_rate": 0.0,
+      "global_none_hash_match_rate": 0.0,
+      "pct_or_ws_case_erased_rate": 0.880555,
+      "rfc_decode_only_rate": 0.0,
+      "row_count": 45703,
+      "trivial_rfc_canonicalized": true
+    },
+    "randomcase": {
+      "case_ws_only_diff_rate": 0.981251,
+      "erasure_rate": 0.876978,
+      "exact_none_hash_match_rate": 0.0,
+      "global_none_hash_match_rate": 0.0,
+      "pct_or_ws_case_erased_rate": 0.876978,
+      "rfc_decode_only_rate": 0.0,
+      "row_count": 83790,
+      "trivial_rfc_canonicalized": true
+    },
+    "sleep2getlock": {
+      "case_ws_only_diff_rate": 1.0,
+      "erasure_rate": 0.341784,
+      "exact_none_hash_match_rate": 0.0,
+      "global_none_hash_match_rate": 0.0,
+      "pct_or_ws_case_erased_rate": 0.341784,
+      "rfc_decode_only_rate": 0.0,
+      "row_count": 51512,
+      "trivial_rfc_canonicalized": false
+    },
+    "space2comment": {
+      "case_ws_only_diff_rate": 1.0,
+      "erasure_rate": 0.022967,
+      "exact_none_hash_match_rate": 0.0,
+      "global_none_hash_match_rate": 0.0,
+      "pct_or_ws_case_erased_rate": 0.022967,
+      "rfc_decode_only_rate": 0.0,
+      "row_count": 37749,
+      "trivial_rfc_canonicalized": false
+    },
+    "space2mysqlblank": {
+      "case_ws_only_diff_rate": 0.999693,
+      "erasure_rate": 0.342929,
+      "exact_none_hash_match_rate": 0.0,
+      "global_none_hash_match_rate": 0.0,
+      "pct_or_ws_case_erased_rate": 0.342929,
+      "rfc_decode_only_rate": 0.0,
+      "row_count": 19558,
+      "trivial_rfc_canonicalized": false
+    }
+  },
+  "spec_version": "3.1",
+  "tamper_count": 8,
+  "threshold": 0.8,
+  "total_attack_rows": 401248,
+  "trivial_tampers": [
+    "lowercase",
+    "multiplespaces",
+    "randomcase"
+  ]
+}

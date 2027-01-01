@@ -1,0 +1,62 @@
+# Python & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Notebooks & OS / IDE noise
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Heavy ML datasets & runtime artifacts (root-anchored so src/sqli_fusion/data/ stays tracked!)
+/data/
+/artifacts/
+*.parquet
+*.feather
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.onnx
+*.h5
+*.hdf5
+*.pkl
+*.joblib
+*.npy
+*.npz
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+
+# Temp atomic write files
+*.tmp
+
+# Explicitly keep lightweight manifests and tracked result summaries
+!manifests/
+!manifests/**
+!results/
+!results/**

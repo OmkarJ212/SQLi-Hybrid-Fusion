@@ -1,0 +1,35 @@
+# Pre-registered evaluation, calibration & statistical decision rules (SQLi_Hybrid_Spec.md v3.1 §4)
+
+# Thresholding & calibration
+val_fpr_target: 0.01
+matched_fpr_targets: [0.005, 0.01]
+platt_oof_diagnostic_folds: 5
+platt_final_fit_on_full_val: true
+
+# Stage-0 empirical difficulty gate (run BEFORE GPU sweeps)
+stage0_gate:
+  promote_lofo_pr_auc_thresh: 0.985
+  stop_lofo_pr_auc_thresh: 0.980
+  stop_hard_neg_fpr_thresh: 0.020
+  stop_lofo_tpr_thresh: 0.95
+
+# Pre-registered confirmatory hypothesis testing
+confirmatory:
+  primary_model: "H2_Gated_Hybrid"
+  comparator_model: "B2_BERT_Retrained"
+  endpoints:
+    endpoint_1: "T_double_ood_or_T_lofo_pr_auc"
+    endpoint_2: "T_hard_neg_fpr_at_tau_star"
+  alpha: 0.05
+  correction: "holm_bonferroni"
+  bootstrap_resamples: 2000
+  bootstrap_mode: "seed_averaged_delta"
+  malicious_cluster_col: "attack_id"
+  benign_cluster_col: "query_template_id"
+  non_inferiority_margin_tpr: -0.01
+
+# Exploratory diagnostic figures (never pass/fail gates)
+figures:
+  fig1: "fig1_per_tamper_family_lofo.png"
+  fig2: "fig2_gate_activations_reg_vs_unreg.png"
+  gate_compare_models: ["H2_Gated_Hybrid", "A3_Gate_ModDrop_Aux"]

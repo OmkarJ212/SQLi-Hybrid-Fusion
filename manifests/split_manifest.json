@@ -1,0 +1,855 @@
+{
+  "config_hash": "a952eee6f1a79e9f1d084f6a8af3dfc87af2f572a78d5c8a54378ecd1703abe6",
+  "created_at": "2027-01-01T09:05:52+00:00",
+  "domain_a_benign_pools": {
+    "A_ben_1": {
+      "available_rows": 232332,
+      "cross_pool_norm_hash_dropped": 0,
+      "template_count": 22,
+      "template_ids": [
+        "airport-D3",
+        "airport-D4",
+        "airport-I1",
+        "airport-I2",
+        "airport-I3",
+        "airport-I4",
+        "airport-I5",
+        "airport-I7",
+        "airport-I8",
+        "airport-S11",
+        "airport-S14",
+        "airport-S16",
+        "airport-S17",
+        "airport-S2",
+        "airport-S5",
+        "airport-S7",
+        "airport-S8",
+        "airport-S9",
+        "airport-U10",
+        "airport-U4",
+        "airport-U5",
+        "airport-U7"
+      ]
+    },
+    "A_ben_2": {
+      "available_rows": 262178,
+      "cross_pool_norm_hash_dropped": 19431,
+      "template_count": 22,
+      "template_ids": [
+        "airport-D2",
+        "airport-D6",
+        "airport-D7",
+        "airport-I10",
+        "airport-I6",
+        "airport-I9",
+        "airport-S1",
+        "airport-S12",
+        "airport-S15",
+        "airport-S18",
+        "airport-S19",
+        "airport-S20",
+        "airport-S22",
+        "airport-S23",
+        "airport-S3",
+        "airport-S4",
+        "airport-U1",
+        "airport-U2",
+        "airport-U3",
+        "airport-U6",
+        "airport-U8",
+        "airport-U9"
+      ]
+    },
+    "A_ben_3": {
+      "available_rows": 81060,
+      "cross_pool_norm_hash_dropped": 10771,
+      "template_count": 7,
+      "template_ids": [
+        "airport-D1",
+        "airport-D5",
+        "airport-D8",
+        "airport-S10",
+        "airport-S13",
+        "airport-S21",
+        "airport-S6"
+      ]
+    }
+  },
+  "gate1_passed": true,
+  "gate1_verification": {
+    "checks": {
+      "admin_template_leakage": 0,
+      "attack_id_3way_overlap": 0,
+      "d_train_d_val_norm_hash_overlap": 0,
+      "domain_a_in_source_splits": 0,
+      "domain_a_pool_norm_hash_overlap": 0,
+      "domain_a_pool_template_overlap": 0,
+      "hard_neg_train_val_norm_hash_overlap": 0,
+      "lofo_folds": {
+        "F1": {
+          "held_out_family_in_train_or_val": 0,
+          "train_val_attack_id_overlap": 0,
+          "train_val_norm_hash_overlap": 0,
+          "train_val_template_overlap": 0
+        },
+        "F2": {
+          "held_out_family_in_train_or_val": 0,
+          "train_val_attack_id_overlap": 0,
+          "train_val_norm_hash_overlap": 0,
+          "train_val_template_overlap": 0
+        },
+        "F4": {
+          "held_out_family_in_train_or_val": 0,
+          "train_val_attack_id_overlap": 0,
+          "train_val_norm_hash_overlap": 0,
+          "train_val_template_overlap": 0
+        }
+      },
+      "query_template_id_3way_overlap": 0,
+      "standard_cross_label_norm_hash_conflicts": 0,
+      "tamper_method_3way_overlap": 0
+    },
+    "passed": true
+  },
+  "hard_negatives": {
+    "by_stratum": {
+      "H1_xss": 1000,
+      "H2_http": 967,
+      "H3_english": 1000
+    },
+    "canonicalization": {
+      "dropped_empty_x_norm": 0,
+      "dropped_empty_x_raw": 0,
+      "initial_rows": 12000,
+      "retained_rows": 12000
+    },
+    "loader_details": {
+      "expected_paths": {
+        "H1_xss": "C:\\Users\\Omkar Joshi\\Desktop\\Code Repositories\\Project Repos\\SQLi Hybrid Fusion\\data\\raw\\hard_negatives\\*xss*.csv",
+        "H2_http_csic2010": "C:\\Users\\Omkar Joshi\\Desktop\\Code Repositories\\Project Repos\\SQLi Hybrid Fusion\\data\\raw\\hard_negatives\\normalTrafficTest.txt",
+        "H2_http_params2015": "C:\\Users\\Omkar Joshi\\Desktop\\Code Repositories\\Project Repos\\SQLi Hybrid Fusion\\data\\raw\\hard_negatives\\*httpparams*.csv",
+        "H3_ag_news_test": "C:\\Users\\Omkar Joshi\\Desktop\\Code Repositories\\Project Repos\\SQLi Hybrid Fusion\\data\\raw\\hard_negatives\\*ag_news*test*.csv"
+      },
+      "hard_negatives_dir": "C:\\Users\\Omkar Joshi\\Desktop\\Code Repositories\\Project Repos\\SQLi Hybrid Fusion\\data\\raw\\hard_negatives",
+      "missing_files": [],
+      "missing_strata": [],
+      "seed": 42,
+      "status": "complete",
+      "strata": {
+        "H1_xss": {
+          "available": 7373,
+          "files_used": [
+            "XSS_dataset.csv"
+          ],
+          "sampled": 4000,
+          "status": "complete",
+          "target": 4000
+        },
+        "H2_http": {
+          "available": 63304,
+          "csic2010": {
+            "available": 44000,
+            "files": [
+              "normalTrafficTest.txt"
+            ],
+            "sampled": 2000,
+            "target": 2000
+          },
+          "httpparams2015": {
+            "available": 19304,
+            "files": [
+              "httpparams2015_payload_full.csv"
+            ],
+            "sampled": 2000,
+            "target": 2000
+          },
+          "sampled": 4000,
+          "status": "complete",
+          "target": 4000
+        },
+        "H3_english": {
+          "ag_news_test": {
+            "available": 4971,
+            "files": [
+              "ag_news_test.csv"
+            ],
+            "sampled": 3342
+          },
+          "available": 5629,
+          "domain_a_ben_3": {
+            "available": 658,
+            "sampled": 658
+          },
+          "sampled": 4000,
+          "status": "complete",
+          "target": 4000
+        }
+      },
+      "synthetic_rows_created": 0,
+      "target_per_stratum": 4000,
+      "total_rows": 12000
+    },
+    "status": "complete",
+    "total_rows": 2967
+  },
+  "ood_vs_train_norm_hash_audit": {
+    "T_double_ood": {
+      "overlap_rate": 0.0,
+      "overlapping_rows_with_D_train": 0,
+      "total_rows": 9000
+    },
+    "T_unseen_domain": {
+      "overlap_rate": 0.000333,
+      "overlapping_rows_with_D_train": 3,
+      "total_rows": 9000
+    },
+    "T_unseen_tamper": {
+      "overlap_rate": 0.036333,
+      "overlapping_rows_with_D_train": 327,
+      "total_rows": 9000
+    }
+  },
+  "parquet_files": {
+    "A_ben_3": {
+      "path": "C:\\Users\\Omkar Joshi\\Desktop\\Code Repositories\\Project Repos\\SQLi Hybrid Fusion\\data\\processed\\standard\\A_ben_3.parquet",
+      "rows": 81060,
+      "sha256": "db2b7f91ba8a09451793add909a3491a96a4c4cdca39a1f457632b1b94a7598f"
+    },
+    "D_train": {
+      "path": "C:\\Users\\Omkar Joshi\\Desktop\\Code Repositories\\Project Repos\\SQLi Hybrid Fusion\\data\\processed\\standard\\D_train.parquet",
+      "rows": 30000,
+      "sha256": "ebe64976ded4654ec5f51e3699846c5cdb6b28f0db2139b8cd060b27b2372219"
+    },
+    "D_val": {
+      "path": "C:\\Users\\Omkar Joshi\\Desktop\\Code Repositories\\Project Repos\\SQLi Hybrid Fusion\\data\\processed\\standard\\D_val.parquet",
+      "rows": 6000,
+      "sha256": "0116ceeb0b64bed8a2ca46d855e5e2a4d0ed77fe78f65a86142ac7970d757e6f"
+    },
+    "T_double_ood": {
+      "path": "C:\\Users\\Omkar Joshi\\Desktop\\Code Repositories\\Project Repos\\SQLi Hybrid Fusion\\data\\processed\\standard\\T_double_ood.parquet",
+      "rows": 9000,
+      "sha256": "965261971789370d300282ab73de407932f6634fc2730bf1794a9dac9dfe18d1"
+    },
+    "T_hard_neg": {
+      "path": "C:\\Users\\Omkar Joshi\\Desktop\\Code Repositories\\Project Repos\\SQLi Hybrid Fusion\\data\\processed\\standard\\T_hard_neg.parquet",
+      "rows": 2967,
+      "sha256": "f1512e86fd06c474fff42829593cd44b1d84d5d396456501ed8850bdf4cd4576"
+    },
+    "T_unseen_domain": {
+      "path": "C:\\Users\\Omkar Joshi\\Desktop\\Code Repositories\\Project Repos\\SQLi Hybrid Fusion\\data\\processed\\standard\\T_unseen_domain.parquet",
+      "rows": 9000,
+      "sha256": "cc164bff9b754719f5eaa5b316fce78d6a5cbd93d91fc32d39f31def158f8c4e"
+    },
+    "T_unseen_tamper": {
+      "path": "C:\\Users\\Omkar Joshi\\Desktop\\Code Repositories\\Project Repos\\SQLi Hybrid Fusion\\data\\processed\\standard\\T_unseen_tamper.parquet",
+      "rows": 9000,
+      "sha256": "c9e7b7e30a72aa0c0f5b5e028b8dda25fcbed1e781386aba92ec105fea9c34ae"
+    }
+  },
+  "seed": 42,
+  "source_template_ids": {
+    "B_Sakila": {
+      "test": [
+        "sakila-D2",
+        "sakila-I14",
+        "sakila-I16",
+        "sakila-I8",
+        "sakila-S12",
+        "sakila-S2",
+        "sakila-S3",
+        "sakila-U1",
+        "sakila-U4"
+      ],
+      "train": [
+        "sakila-D1",
+        "sakila-D3",
+        "sakila-D4",
+        "sakila-D6",
+        "sakila-D7",
+        "sakila-I1",
+        "sakila-I10",
+        "sakila-I11",
+        "sakila-I12",
+        "sakila-I13",
+        "sakila-I15",
+        "sakila-I2",
+        "sakila-I3",
+        "sakila-I6",
+        "sakila-I9",
+        "sakila-S1",
+        "sakila-S10",
+        "sakila-S11",
+        "sakila-S4",
+        "sakila-S5",
+        "sakila-S6",
+        "sakila-S7",
+        "sakila-S8",
+        "sakila-S9",
+        "sakila-U2",
+        "sakila-U6",
+        "sakila-U7",
+        "sakila-U8"
+      ],
+      "val": [
+        "sakila-D5",
+        "sakila-I4",
+        "sakila-I5",
+        "sakila-I7",
+        "sakila-U3",
+        "sakila-U5"
+      ]
+    },
+    "C_AdventureWorks": {
+      "test": [
+        "AW-D2",
+        "AW-D5",
+        "AW-I11",
+        "AW-I2",
+        "AW-S1",
+        "AW-S19",
+        "AW-S2",
+        "AW-S20",
+        "AW-S3",
+        "AW-U12",
+        "AW-U3",
+        "AW-U7",
+        "AW-U9"
+      ],
+      "train": [
+        "AW-D10",
+        "AW-D4",
+        "AW-D6",
+        "AW-D7",
+        "AW-D8",
+        "AW-D9",
+        "AW-I1",
+        "AW-I10",
+        "AW-I3",
+        "AW-I4",
+        "AW-I5",
+        "AW-I7",
+        "AW-I8",
+        "AW-I9",
+        "AW-S10",
+        "AW-S11",
+        "AW-S12",
+        "AW-S13",
+        "AW-S14",
+        "AW-S15",
+        "AW-S16",
+        "AW-S18",
+        "AW-S21",
+        "AW-S4",
+        "AW-S6",
+        "AW-S7",
+        "AW-S8",
+        "AW-S9",
+        "AW-U10",
+        "AW-U14",
+        "AW-U15",
+        "AW-U16",
+        "AW-U17",
+        "AW-U19",
+        "AW-U2",
+        "AW-U20",
+        "AW-U4",
+        "AW-U5",
+        "AW-U6",
+        "AW-U8"
+      ],
+      "val": [
+        "AW-D1",
+        "AW-D3",
+        "AW-I6",
+        "AW-S17",
+        "AW-S5",
+        "AW-U1",
+        "AW-U11",
+        "AW-U13",
+        "AW-U18"
+      ]
+    },
+    "D_OracleHR": {
+      "test": [
+        "OHR-I3",
+        "OHR-I7",
+        "OHR-S11",
+        "OHR-S12",
+        "OHR-S2",
+        "OHR-U3",
+        "OHR-U4"
+      ],
+      "train": [
+        "OHR-D1",
+        "OHR-D2",
+        "OHR-D3",
+        "OHR-D4",
+        "OHR-I1",
+        "OHR-I4",
+        "OHR-I5",
+        "OHR-I6",
+        "OHR-S1",
+        "OHR-S10",
+        "OHR-S13",
+        "OHR-S14",
+        "OHR-S3",
+        "OHR-S4",
+        "OHR-S5",
+        "OHR-S7",
+        "OHR-S9",
+        "OHR-U1",
+        "OHR-U5",
+        "OHR-U6"
+      ],
+      "val": [
+        "OHR-D5",
+        "OHR-I2",
+        "OHR-S6",
+        "OHR-S8",
+        "OHR-U2"
+      ]
+    }
+  },
+  "spec_version": "3.1",
+  "splits": {
+    "D_train": {
+      "by_domain": {
+        "B_Sakila": {
+          "benign": {
+            "attack_id_cap": null,
+            "available_at_selected_cap": 8757,
+            "cap_level_index": 0,
+            "distinct_attack_ids": 0,
+            "distinct_query_template_ids": 28,
+            "realized_n": 6667,
+            "realized_rows": 6667,
+            "satisfied": true,
+            "target_n": 6667,
+            "template_id_cap": 400
+          },
+          "malicious": {
+            "attack_id_cap": null,
+            "available_at_selected_cap": 4456,
+            "cap_level_index": 2,
+            "distinct_attack_ids": 69,
+            "distinct_query_template_ids": 22,
+            "realized_n": 3334,
+            "realized_rows": 3334,
+            "satisfied": true,
+            "target_n": 3334,
+            "template_id_cap": 400
+          }
+        },
+        "C_AdventureWorks": {
+          "benign": {
+            "attack_id_cap": null,
+            "available_at_selected_cap": 11563,
+            "cap_level_index": 0,
+            "distinct_attack_ids": 0,
+            "distinct_query_template_ids": 40,
+            "realized_n": 6667,
+            "realized_rows": 6667,
+            "satisfied": true,
+            "target_n": 6667,
+            "template_id_cap": 400
+          },
+          "malicious": {
+            "attack_id_cap": 100,
+            "available_at_selected_cap": 4076,
+            "cap_level_index": 1,
+            "distinct_attack_ids": 108,
+            "distinct_query_template_ids": 36,
+            "realized_n": 3333,
+            "realized_rows": 3333,
+            "satisfied": true,
+            "target_n": 3333,
+            "template_id_cap": 400
+          }
+        },
+        "D_OracleHR": {
+          "benign": {
+            "attack_id_cap": null,
+            "available_at_selected_cap": 131126,
+            "cap_level_index": 2,
+            "distinct_attack_ids": 0,
+            "distinct_query_template_ids": 20,
+            "realized_n": 6666,
+            "realized_rows": 6666,
+            "satisfied": true,
+            "target_n": 6666,
+            "template_id_cap": null
+          },
+          "malicious": {
+            "attack_id_cap": 100,
+            "available_at_selected_cap": 3347,
+            "cap_level_index": 1,
+            "distinct_attack_ids": 59,
+            "distinct_query_template_ids": 16,
+            "realized_n": 3333,
+            "realized_rows": 3333,
+            "satisfied": true,
+            "target_n": 3333,
+            "template_id_cap": 400
+          }
+        }
+      },
+      "distinct_attack_ids": 165,
+      "distinct_query_template_ids": 88,
+      "domains": [
+        "B_Sakila",
+        "C_AdventureWorks",
+        "D_OracleHR"
+      ],
+      "downscaled": false,
+      "realized_benign": 20000,
+      "realized_malicious": 10000,
+      "realized_total": 30000,
+      "split_name": "D_train",
+      "target_benign": 20000,
+      "target_malicious": 10000,
+      "target_ratio_ben_to_mal": 2
+    },
+    "D_val": {
+      "by_domain": {
+        "B_Sakila": {
+          "benign": {
+            "attack_id_cap": null,
+            "available_at_selected_cap": 2104,
+            "cap_level_index": 0,
+            "distinct_attack_ids": 0,
+            "distinct_query_template_ids": 6,
+            "realized_n": 1800,
+            "realized_rows": 1800,
+            "satisfied": true,
+            "target_n": 1800,
+            "template_id_cap": 400
+          },
+          "malicious": {
+            "attack_id_cap": 50,
+            "available_at_selected_cap": 456,
+            "cap_level_index": 0,
+            "distinct_attack_ids": 10,
+            "distinct_query_template_ids": 5,
+            "realized_n": 200,
+            "realized_rows": 200,
+            "satisfied": true,
+            "target_n": 200,
+            "template_id_cap": 400
+          }
+        },
+        "C_AdventureWorks": {
+          "benign": {
+            "attack_id_cap": null,
+            "available_at_selected_cap": 2327,
+            "cap_level_index": 0,
+            "distinct_attack_ids": 0,
+            "distinct_query_template_ids": 8,
+            "realized_n": 1800,
+            "realized_rows": 1800,
+            "satisfied": true,
+            "target_n": 1800,
+            "template_id_cap": 400
+          },
+          "malicious": {
+            "attack_id_cap": 50,
+            "available_at_selected_cap": 313,
+            "cap_level_index": 0,
+            "distinct_attack_ids": 13,
+            "distinct_query_template_ids": 6,
+            "realized_n": 200,
+            "realized_rows": 200,
+            "satisfied": true,
+            "target_n": 200,
+            "template_id_cap": 400
+          }
+        },
+        "D_OracleHR": {
+          "benign": {
+            "attack_id_cap": null,
+            "available_at_selected_cap": 5806,
+            "cap_level_index": 2,
+            "distinct_attack_ids": 0,
+            "distinct_query_template_ids": 4,
+            "realized_n": 1800,
+            "realized_rows": 1800,
+            "satisfied": true,
+            "target_n": 1800,
+            "template_id_cap": null
+          },
+          "malicious": {
+            "attack_id_cap": 50,
+            "available_at_selected_cap": 485,
+            "cap_level_index": 0,
+            "distinct_attack_ids": 11,
+            "distinct_query_template_ids": 4,
+            "realized_n": 200,
+            "realized_rows": 200,
+            "satisfied": true,
+            "target_n": 200,
+            "template_id_cap": 400
+          }
+        }
+      },
+      "distinct_attack_ids": 30,
+      "distinct_query_template_ids": 20,
+      "domains": [
+        "B_Sakila",
+        "C_AdventureWorks",
+        "D_OracleHR"
+      ],
+      "downscaled": false,
+      "realized_benign": 5400,
+      "realized_malicious": 600,
+      "realized_total": 6000,
+      "split_name": "D_val",
+      "target_benign": 5400,
+      "target_malicious": 600,
+      "target_ratio_ben_to_mal": 9
+    },
+    "T_double_ood": {
+      "by_domain": {
+        "A_OurAirports": {
+          "benign": {
+            "attack_id_cap": null,
+            "available_at_selected_cap": 8400,
+            "cap_level_index": 0,
+            "distinct_attack_ids": 0,
+            "distinct_query_template_ids": 21,
+            "realized_n": 8100,
+            "realized_rows": 8100,
+            "satisfied": true,
+            "target_n": 8100,
+            "template_id_cap": 400
+          },
+          "malicious": {
+            "attack_id_cap": 50,
+            "available_at_selected_cap": 4442,
+            "cap_level_index": 0,
+            "distinct_attack_ids": 105,
+            "distinct_query_template_ids": 40,
+            "realized_n": 900,
+            "realized_rows": 900,
+            "satisfied": true,
+            "target_n": 900,
+            "template_id_cap": 400
+          }
+        }
+      },
+      "distinct_attack_ids": 105,
+      "distinct_query_template_ids": 44,
+      "domains": [
+        "A_OurAirports"
+      ],
+      "downscaled": false,
+      "realized_benign": 8100,
+      "realized_malicious": 900,
+      "realized_total": 9000,
+      "split_name": "T_double_ood",
+      "target_benign": 8100,
+      "target_malicious": 900,
+      "target_ratio_ben_to_mal": 9
+    },
+    "T_unseen_domain": {
+      "by_domain": {
+        "A_OurAirports": {
+          "benign": {
+            "attack_id_cap": null,
+            "available_at_selected_cap": 8121,
+            "cap_level_index": 0,
+            "distinct_attack_ids": 0,
+            "distinct_query_template_ids": 22,
+            "realized_n": 8100,
+            "realized_rows": 8100,
+            "satisfied": true,
+            "target_n": 8100,
+            "template_id_cap": 400
+          },
+          "malicious": {
+            "attack_id_cap": 50,
+            "available_at_selected_cap": 4888,
+            "cap_level_index": 0,
+            "distinct_attack_ids": 114,
+            "distinct_query_template_ids": 44,
+            "realized_n": 900,
+            "realized_rows": 900,
+            "satisfied": true,
+            "target_n": 900,
+            "template_id_cap": 400
+          }
+        }
+      },
+      "distinct_attack_ids": 114,
+      "distinct_query_template_ids": 46,
+      "domains": [
+        "A_OurAirports"
+      ],
+      "downscaled": false,
+      "realized_benign": 8100,
+      "realized_malicious": 900,
+      "realized_total": 9000,
+      "split_name": "T_unseen_domain",
+      "target_benign": 8100,
+      "target_malicious": 900,
+      "target_ratio_ben_to_mal": 9
+    },
+    "T_unseen_tamper": {
+      "by_domain": {
+        "B_Sakila": {
+          "benign": {
+            "attack_id_cap": null,
+            "available_at_selected_cap": 3216,
+            "cap_level_index": 0,
+            "distinct_attack_ids": 0,
+            "distinct_query_template_ids": 9,
+            "realized_n": 2700,
+            "realized_rows": 2700,
+            "satisfied": true,
+            "target_n": 2700,
+            "template_id_cap": 400
+          },
+          "malicious": {
+            "attack_id_cap": 50,
+            "available_at_selected_cap": 686,
+            "cap_level_index": 0,
+            "distinct_attack_ids": 21,
+            "distinct_query_template_ids": 8,
+            "realized_n": 300,
+            "realized_rows": 300,
+            "satisfied": true,
+            "target_n": 300,
+            "template_id_cap": 400
+          }
+        },
+        "C_AdventureWorks": {
+          "benign": {
+            "attack_id_cap": null,
+            "available_at_selected_cap": 3765,
+            "cap_level_index": 0,
+            "distinct_attack_ids": 0,
+            "distinct_query_template_ids": 13,
+            "realized_n": 2700,
+            "realized_rows": 2700,
+            "satisfied": true,
+            "target_n": 2700,
+            "template_id_cap": 400
+          },
+          "malicious": {
+            "attack_id_cap": 50,
+            "available_at_selected_cap": 767,
+            "cap_level_index": 0,
+            "distinct_attack_ids": 26,
+            "distinct_query_template_ids": 9,
+            "realized_n": 300,
+            "realized_rows": 300,
+            "satisfied": true,
+            "target_n": 300,
+            "template_id_cap": 400
+          }
+        },
+        "D_OracleHR": {
+          "benign": {
+            "attack_id_cap": null,
+            "available_at_selected_cap": 3481,
+            "cap_level_index": 1,
+            "distinct_attack_ids": 0,
+            "distinct_query_template_ids": 7,
+            "realized_n": 2700,
+            "realized_rows": 2700,
+            "satisfied": true,
+            "target_n": 2700,
+            "template_id_cap": 800
+          },
+          "malicious": {
+            "attack_id_cap": 50,
+            "available_at_selected_cap": 962,
+            "cap_level_index": 0,
+            "distinct_attack_ids": 23,
+            "distinct_query_template_ids": 6,
+            "realized_n": 300,
+            "realized_rows": 300,
+            "satisfied": true,
+            "target_n": 300,
+            "template_id_cap": 400
+          }
+        }
+      },
+      "distinct_attack_ids": 62,
+      "distinct_query_template_ids": 29,
+      "domains": [
+        "B_Sakila",
+        "C_AdventureWorks",
+        "D_OracleHR"
+      ],
+      "downscaled": false,
+      "realized_benign": 8100,
+      "realized_malicious": 900,
+      "realized_total": 9000,
+      "split_name": "T_unseen_tamper",
+      "target_benign": 8100,
+      "target_malicious": 900,
+      "target_ratio_ben_to_mal": 9
+    }
+  },
+  "template_allocations": {
+    "A_OurAirports": {
+      "actual_counts": {
+        "A_ben_1": 22,
+        "A_ben_2": 22,
+        "A_ben_3": 7
+      },
+      "actual_total": 51,
+      "exact_config_match": true,
+      "expected_counts": {
+        "A_ben_1": 22,
+        "A_ben_2": 22,
+        "A_ben_3": 7
+      },
+      "expected_total": 51
+    },
+    "B_Sakila": {
+      "actual_counts": {
+        "test": 9,
+        "train": 28,
+        "val": 6
+      },
+      "actual_total": 43,
+      "exact_config_match": true,
+      "expected_counts": {
+        "test": 9,
+        "train": 28,
+        "val": 6
+      },
+      "expected_total": 43
+    },
+    "C_AdventureWorks": {
+      "actual_counts": {
+        "test": 13,
+        "train": 40,
+        "val": 9
+      },
+      "actual_total": 62,
+      "exact_config_match": true,
+      "expected_counts": {
+        "test": 13,
+        "train": 40,
+        "val": 9
+      },
+      "expected_total": 62
+    },
+    "D_OracleHR": {
+      "actual_counts": {
+        "test": 7,
+        "train": 20,
+        "val": 5
+      },
+      "actual_total": 32,
+      "exact_config_match": true,
+      "expected_counts": {
+        "test": 7,
+        "train": 20,
+        "val": 5
+      },
+      "expected_total": 32
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "T_test_unseen": [
+    "commentbeforeparentheses",
+    "sleep2getlock",
+    "space2comment"
+  ],
+  "T_train": [
+    "equaltolike",
+    "lowercase",
+    "multiplespaces",
+    "none"
+  ],
+  "T_val": [
+    "randomcase",
+    "space2mysqlblank"
+  ],
+  "config_hash": "a952eee6f1a79e9f1d084f6a8af3dfc87af2f572a78d5c8a54378ecd1703abe6",
+  "created_at": "2027-01-01T09:05:00+00:00",
+  "per_family": {
+    "F1_whitespace": {
+      "T_test_unseen": [
+        "space2comment"
+      ],
+      "T_train": [
+        "multiplespaces"
+      ],
+      "T_val": [
+        "space2mysqlblank"
+      ]
+    },
+    "F2_comments": {
+      "T_test_unseen": [
+        "commentbeforeparentheses"
+      ],
+      "T_train": [],
+      "T_val": []
+    },
+    "F3_encoding": {
+      "T_test_unseen": [],
+      "T_train": [],
+      "T_val": []
+    },
+    "F4_syntax_rewrite": {
+      "T_test_unseen": [
+        "sleep2getlock"
+      ],
+      "T_train": [
+        "equaltolike"
+      ],
+      "T_val": []
+    },
+    "F5_case_or_none": {
+      "T_test_unseen": [],
+      "T_train": [
+        "lowercase"
+      ],
+      "T_val": [
+        "randomcase"
+      ]
+    }
+  },
+  "seed": 42,
+  "spec_version": "3.1",
+  "tamper_to_family": {
+    "apostrophemask": "F3_encoding",
+    "between": "F4_syntax_rewrite",
+    "chardoubleencode": "F3_encoding",
+    "charencode": "F3_encoding",
+    "charunicodeencode": "F3_encoding",
+    "commalesslimit": "F4_syntax_rewrite",
+    "commalessmid": "F4_syntax_rewrite",
+    "commentbeforeparentheses": "F2_comments",
+    "equaltolike": "F4_syntax_rewrite",
+    "greatest": "F4_syntax_rewrite",
+    "halfversionedmorekeywords": "F2_comments",
+    "ifnull2ifisnull": "F4_syntax_rewrite",
+    "lowercase": "F5_case_or_none",
+    "modsecurityversioned": "F2_comments",
+    "modsecurityzeroversioned": "F2_comments",
+    "multiplespaces": "F1_whitespace",
+    "none": "F5_case_or_none",
+    "percentage": "F3_encoding",
+    "randomcase": "F5_case_or_none",
+    "randomcomments": "F2_comments",
+    "sleep2getlock": "F4_syntax_rewrite",
+    "space2comment": "F1_whitespace",
+    "space2hash": "F1_whitespace",
+    "space2morecomment": "F1_whitespace",
+    "space2mysqlblank": "F1_whitespace",
+    "space2mysqldash": "F1_whitespace",
+    "space2plus": "F1_whitespace",
+    "space2randomblank": "F1_whitespace",
+    "unionalltounion": "F4_syntax_rewrite",
+    "unmagicquotes": "F3_encoding",
+    "uppercase": "F5_case_or_none",
+    "versionedkeywords": "F2_comments",
+    "versionedmorekeywords": "F2_comments"
+  },
+  "unmapped_tampers": []
+}

@@ -1,0 +1,852 @@
+{
+  "config_hash": "a952eee6f1a79e9f1d084f6a8af3dfc87af2f572a78d5c8a54378ecd1703abe6",
+  "created_at": "2027-01-01T09:05:52+00:00",
+  "fast_folds": [
+    "F1",
+    "F2",
+    "F4"
+  ],
+  "folds": {
+    "F1": {
+      "held_out_family": "F1_whitespace",
+      "held_out_tampers": [
+        "multiplespaces",
+        "space2comment",
+        "space2hash",
+        "space2morecomment",
+        "space2mysqlblank",
+        "space2mysqldash",
+        "space2plus",
+        "space2randomblank"
+      ],
+      "is_hard_gpu_fold": false,
+      "parquet_files": {
+        "D_train": {
+          "path": "C:\\Users\\Omkar Joshi\\Desktop\\Code Repositories\\Project Repos\\SQLi Hybrid Fusion\\data\\processed\\lofo\\F1\\D_train.parquet",
+          "rows": 30000,
+          "sha256": "8c4633c82431cff456fcaf14666c0a7509f4a1c67f941d8bdb805b68ebbb6381"
+        },
+        "D_val": {
+          "path": "C:\\Users\\Omkar Joshi\\Desktop\\Code Repositories\\Project Repos\\SQLi Hybrid Fusion\\data\\processed\\lofo\\F1\\D_val.parquet",
+          "rows": 6000,
+          "sha256": "b0b49321ad4c810220a7ef5a3eecd089fe73f66cf6f0d9b9ba2728f8be901a63"
+        },
+        "T_lofo": {
+          "path": "C:\\Users\\Omkar Joshi\\Desktop\\Code Repositories\\Project Repos\\SQLi Hybrid Fusion\\data\\processed\\lofo\\F1\\T_lofo.parquet",
+          "rows": 9000,
+          "sha256": "5025510407dd3b208ebeb1b855e787d99b475e885ad6a02aff80414a5dd79ad4"
+        }
+      },
+      "splits": {
+        "D_train": {
+          "by_domain": {
+            "B_Sakila": {
+              "benign": {
+                "attack_id_cap": null,
+                "available_at_selected_cap": 8757,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 0,
+                "distinct_query_template_ids": 28,
+                "realized_n": 6667,
+                "realized_rows": 6667,
+                "satisfied": true,
+                "target_n": 6667,
+                "template_id_cap": 400
+              },
+              "malicious": {
+                "attack_id_cap": 50,
+                "available_at_selected_cap": 3362,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 105,
+                "distinct_query_template_ids": 24,
+                "realized_n": 3334,
+                "realized_rows": 3334,
+                "satisfied": true,
+                "target_n": 3334,
+                "template_id_cap": 400
+              }
+            },
+            "C_AdventureWorks": {
+              "benign": {
+                "attack_id_cap": null,
+                "available_at_selected_cap": 11563,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 0,
+                "distinct_query_template_ids": 40,
+                "realized_n": 6667,
+                "realized_rows": 6667,
+                "satisfied": true,
+                "target_n": 6667,
+                "template_id_cap": 400
+              },
+              "malicious": {
+                "attack_id_cap": 50,
+                "available_at_selected_cap": 3977,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 160,
+                "distinct_query_template_ids": 37,
+                "realized_n": 3333,
+                "realized_rows": 3333,
+                "satisfied": true,
+                "target_n": 3333,
+                "template_id_cap": 400
+              }
+            },
+            "D_OracleHR": {
+              "benign": {
+                "attack_id_cap": null,
+                "available_at_selected_cap": 131126,
+                "cap_level_index": 2,
+                "distinct_attack_ids": 0,
+                "distinct_query_template_ids": 20,
+                "realized_n": 6666,
+                "realized_rows": 6666,
+                "satisfied": true,
+                "target_n": 6666,
+                "template_id_cap": null
+              },
+              "malicious": {
+                "attack_id_cap": 100,
+                "available_at_selected_cap": 4620,
+                "cap_level_index": 1,
+                "distinct_attack_ids": 77,
+                "distinct_query_template_ids": 17,
+                "realized_n": 3333,
+                "realized_rows": 3333,
+                "satisfied": true,
+                "target_n": 3333,
+                "template_id_cap": 400
+              }
+            }
+          },
+          "distinct_attack_ids": 220,
+          "distinct_query_template_ids": 88,
+          "domains": [
+            "B_Sakila",
+            "C_AdventureWorks",
+            "D_OracleHR"
+          ],
+          "downscaled": false,
+          "realized_benign": 20000,
+          "realized_malicious": 10000,
+          "realized_total": 30000,
+          "split_name": "lofo_F1_D_train",
+          "target_benign": 20000,
+          "target_malicious": 10000,
+          "target_ratio_ben_to_mal": 2
+        },
+        "D_val": {
+          "by_domain": {
+            "B_Sakila": {
+              "benign": {
+                "attack_id_cap": null,
+                "available_at_selected_cap": 2104,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 0,
+                "distinct_query_template_ids": 6,
+                "realized_n": 1800,
+                "realized_rows": 1800,
+                "satisfied": true,
+                "target_n": 1800,
+                "template_id_cap": 400
+              },
+              "malicious": {
+                "attack_id_cap": 50,
+                "available_at_selected_cap": 661,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 21,
+                "distinct_query_template_ids": 6,
+                "realized_n": 200,
+                "realized_rows": 200,
+                "satisfied": true,
+                "target_n": 200,
+                "template_id_cap": 400
+              }
+            },
+            "C_AdventureWorks": {
+              "benign": {
+                "attack_id_cap": null,
+                "available_at_selected_cap": 2327,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 0,
+                "distinct_query_template_ids": 8,
+                "realized_n": 1800,
+                "realized_rows": 1800,
+                "satisfied": true,
+                "target_n": 1800,
+                "template_id_cap": 400
+              },
+              "malicious": {
+                "attack_id_cap": 50,
+                "available_at_selected_cap": 670,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 24,
+                "distinct_query_template_ids": 6,
+                "realized_n": 200,
+                "realized_rows": 200,
+                "satisfied": true,
+                "target_n": 200,
+                "template_id_cap": 400
+              }
+            },
+            "D_OracleHR": {
+              "benign": {
+                "attack_id_cap": null,
+                "available_at_selected_cap": 5806,
+                "cap_level_index": 2,
+                "distinct_attack_ids": 0,
+                "distinct_query_template_ids": 4,
+                "realized_n": 1800,
+                "realized_rows": 1800,
+                "satisfied": true,
+                "target_n": 1800,
+                "template_id_cap": null
+              },
+              "malicious": {
+                "attack_id_cap": 50,
+                "available_at_selected_cap": 702,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 15,
+                "distinct_query_template_ids": 5,
+                "realized_n": 200,
+                "realized_rows": 200,
+                "satisfied": true,
+                "target_n": 200,
+                "template_id_cap": 400
+              }
+            }
+          },
+          "distinct_attack_ids": 52,
+          "distinct_query_template_ids": 20,
+          "domains": [
+            "B_Sakila",
+            "C_AdventureWorks",
+            "D_OracleHR"
+          ],
+          "downscaled": false,
+          "realized_benign": 5400,
+          "realized_malicious": 600,
+          "realized_total": 6000,
+          "split_name": "lofo_F1_D_val",
+          "target_benign": 5400,
+          "target_malicious": 600,
+          "target_ratio_ben_to_mal": 9
+        },
+        "T_lofo": {
+          "by_domain": {
+            "A_OurAirports": {
+              "benign": {
+                "attack_id_cap": null,
+                "available_at_selected_cap": 8400,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 0,
+                "distinct_query_template_ids": 21,
+                "realized_n": 8100,
+                "realized_rows": 8100,
+                "satisfied": true,
+                "target_n": 8100,
+                "template_id_cap": 400
+              },
+              "malicious": {
+                "attack_id_cap": 50,
+                "available_at_selected_cap": 6250,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 151,
+                "distinct_query_template_ids": 45,
+                "realized_n": 900,
+                "realized_rows": 900,
+                "satisfied": true,
+                "target_n": 900,
+                "template_id_cap": 400
+              }
+            }
+          },
+          "distinct_attack_ids": 151,
+          "distinct_query_template_ids": 48,
+          "domains": [
+            "A_OurAirports"
+          ],
+          "downscaled": false,
+          "realized_benign": 8100,
+          "realized_malicious": 900,
+          "realized_total": 9000,
+          "split_name": "lofo_F1_T_lofo",
+          "target_benign": 8100,
+          "target_malicious": 900,
+          "target_ratio_ben_to_mal": 9
+        }
+      }
+    },
+    "F2": {
+      "held_out_family": "F2_comments",
+      "held_out_tampers": [
+        "commentbeforeparentheses",
+        "halfversionedmorekeywords",
+        "modsecurityversioned",
+        "modsecurityzeroversioned",
+        "randomcomments",
+        "versionedkeywords",
+        "versionedmorekeywords"
+      ],
+      "is_hard_gpu_fold": true,
+      "parquet_files": {
+        "D_train": {
+          "path": "C:\\Users\\Omkar Joshi\\Desktop\\Code Repositories\\Project Repos\\SQLi Hybrid Fusion\\data\\processed\\lofo\\F2\\D_train.parquet",
+          "rows": 30000,
+          "sha256": "fe08e92be66fa8dbe3223e9987df02b75c08a70290dfd1184955d8601af96c3e"
+        },
+        "D_val": {
+          "path": "C:\\Users\\Omkar Joshi\\Desktop\\Code Repositories\\Project Repos\\SQLi Hybrid Fusion\\data\\processed\\lofo\\F2\\D_val.parquet",
+          "rows": 6000,
+          "sha256": "eca5ce287ad048ab5fbcb164caef45c777c37691f2c459b1204ae224cd1611b2"
+        },
+        "T_lofo": {
+          "path": "C:\\Users\\Omkar Joshi\\Desktop\\Code Repositories\\Project Repos\\SQLi Hybrid Fusion\\data\\processed\\lofo\\F2\\T_lofo.parquet",
+          "rows": 9000,
+          "sha256": "0729df35cf732bd7c83556d40e78460926e5fedc82ed8a00c36a2c7080e0c536"
+        }
+      },
+      "splits": {
+        "D_train": {
+          "by_domain": {
+            "B_Sakila": {
+              "benign": {
+                "attack_id_cap": null,
+                "available_at_selected_cap": 8757,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 0,
+                "distinct_query_template_ids": 28,
+                "realized_n": 6667,
+                "realized_rows": 6667,
+                "satisfied": true,
+                "target_n": 6667,
+                "template_id_cap": 400
+              },
+              "malicious": {
+                "attack_id_cap": 50,
+                "available_at_selected_cap": 3931,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 115,
+                "distinct_query_template_ids": 24,
+                "realized_n": 3334,
+                "realized_rows": 3334,
+                "satisfied": true,
+                "target_n": 3334,
+                "template_id_cap": 400
+              }
+            },
+            "C_AdventureWorks": {
+              "benign": {
+                "attack_id_cap": null,
+                "available_at_selected_cap": 11563,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 0,
+                "distinct_query_template_ids": 40,
+                "realized_n": 6667,
+                "realized_rows": 6667,
+                "satisfied": true,
+                "target_n": 6667,
+                "template_id_cap": 400
+              },
+              "malicious": {
+                "attack_id_cap": 50,
+                "available_at_selected_cap": 5416,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 182,
+                "distinct_query_template_ids": 37,
+                "realized_n": 3333,
+                "realized_rows": 3333,
+                "satisfied": true,
+                "target_n": 3333,
+                "template_id_cap": 400
+              }
+            },
+            "D_OracleHR": {
+              "benign": {
+                "attack_id_cap": null,
+                "available_at_selected_cap": 131126,
+                "cap_level_index": 2,
+                "distinct_attack_ids": 0,
+                "distinct_query_template_ids": 20,
+                "realized_n": 6666,
+                "realized_rows": 6666,
+                "satisfied": true,
+                "target_n": 6666,
+                "template_id_cap": null
+              },
+              "malicious": {
+                "attack_id_cap": 50,
+                "available_at_selected_cap": 3827,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 94,
+                "distinct_query_template_ids": 17,
+                "realized_n": 3333,
+                "realized_rows": 3333,
+                "satisfied": true,
+                "target_n": 3333,
+                "template_id_cap": 400
+              }
+            }
+          },
+          "distinct_attack_ids": 241,
+          "distinct_query_template_ids": 88,
+          "domains": [
+            "B_Sakila",
+            "C_AdventureWorks",
+            "D_OracleHR"
+          ],
+          "downscaled": false,
+          "realized_benign": 20000,
+          "realized_malicious": 10000,
+          "realized_total": 30000,
+          "split_name": "lofo_F2_D_train",
+          "target_benign": 20000,
+          "target_malicious": 10000,
+          "target_ratio_ben_to_mal": 2
+        },
+        "D_val": {
+          "by_domain": {
+            "B_Sakila": {
+              "benign": {
+                "attack_id_cap": null,
+                "available_at_selected_cap": 2104,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 0,
+                "distinct_query_template_ids": 6,
+                "realized_n": 1800,
+                "realized_rows": 1800,
+                "satisfied": true,
+                "target_n": 1800,
+                "template_id_cap": 400
+              },
+              "malicious": {
+                "attack_id_cap": 50,
+                "available_at_selected_cap": 850,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 21,
+                "distinct_query_template_ids": 5,
+                "realized_n": 200,
+                "realized_rows": 200,
+                "satisfied": true,
+                "target_n": 200,
+                "template_id_cap": 400
+              }
+            },
+            "C_AdventureWorks": {
+              "benign": {
+                "attack_id_cap": null,
+                "available_at_selected_cap": 2327,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 0,
+                "distinct_query_template_ids": 8,
+                "realized_n": 1800,
+                "realized_rows": 1800,
+                "satisfied": true,
+                "target_n": 1800,
+                "template_id_cap": 400
+              },
+              "malicious": {
+                "attack_id_cap": 50,
+                "available_at_selected_cap": 834,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 28,
+                "distinct_query_template_ids": 6,
+                "realized_n": 200,
+                "realized_rows": 200,
+                "satisfied": true,
+                "target_n": 200,
+                "template_id_cap": 400
+              }
+            },
+            "D_OracleHR": {
+              "benign": {
+                "attack_id_cap": null,
+                "available_at_selected_cap": 5815,
+                "cap_level_index": 2,
+                "distinct_attack_ids": 0,
+                "distinct_query_template_ids": 4,
+                "realized_n": 1800,
+                "realized_rows": 1800,
+                "satisfied": true,
+                "target_n": 1800,
+                "template_id_cap": null
+              },
+              "malicious": {
+                "attack_id_cap": 50,
+                "available_at_selected_cap": 842,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 20,
+                "distinct_query_template_ids": 5,
+                "realized_n": 200,
+                "realized_rows": 200,
+                "satisfied": true,
+                "target_n": 200,
+                "template_id_cap": 400
+              }
+            }
+          },
+          "distinct_attack_ids": 55,
+          "distinct_query_template_ids": 20,
+          "domains": [
+            "B_Sakila",
+            "C_AdventureWorks",
+            "D_OracleHR"
+          ],
+          "downscaled": false,
+          "realized_benign": 5400,
+          "realized_malicious": 600,
+          "realized_total": 6000,
+          "split_name": "lofo_F2_D_val",
+          "target_benign": 5400,
+          "target_malicious": 600,
+          "target_ratio_ben_to_mal": 9
+        },
+        "T_lofo": {
+          "by_domain": {
+            "A_OurAirports": {
+              "benign": {
+                "attack_id_cap": null,
+                "available_at_selected_cap": 8400,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 0,
+                "distinct_query_template_ids": 21,
+                "realized_n": 8100,
+                "realized_rows": 8100,
+                "satisfied": true,
+                "target_n": 8100,
+                "template_id_cap": 400
+              },
+              "malicious": {
+                "attack_id_cap": 50,
+                "available_at_selected_cap": 2644,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 87,
+                "distinct_query_template_ids": 40,
+                "realized_n": 900,
+                "realized_rows": 900,
+                "satisfied": true,
+                "target_n": 900,
+                "template_id_cap": 400
+              }
+            }
+          },
+          "distinct_attack_ids": 87,
+          "distinct_query_template_ids": 45,
+          "domains": [
+            "A_OurAirports"
+          ],
+          "downscaled": false,
+          "realized_benign": 8100,
+          "realized_malicious": 900,
+          "realized_total": 9000,
+          "split_name": "lofo_F2_T_lofo",
+          "target_benign": 8100,
+          "target_malicious": 900,
+          "target_ratio_ben_to_mal": 9
+        }
+      }
+    },
+    "F4": {
+      "held_out_family": "F4_syntax_rewrite",
+      "held_out_tampers": [
+        "between",
+        "commalesslimit",
+        "commalessmid",
+        "equaltolike",
+        "greatest",
+        "ifnull2ifisnull",
+        "sleep2getlock",
+        "unionalltounion"
+      ],
+      "is_hard_gpu_fold": true,
+      "parquet_files": {
+        "D_train": {
+          "path": "C:\\Users\\Omkar Joshi\\Desktop\\Code Repositories\\Project Repos\\SQLi Hybrid Fusion\\data\\processed\\lofo\\F4\\D_train.parquet",
+          "rows": 30000,
+          "sha256": "185ad4b035a689d48fe64c7a37f8ce651807969649d36e0a8ae84e2ce100a69d"
+        },
+        "D_val": {
+          "path": "C:\\Users\\Omkar Joshi\\Desktop\\Code Repositories\\Project Repos\\SQLi Hybrid Fusion\\data\\processed\\lofo\\F4\\D_val.parquet",
+          "rows": 6000,
+          "sha256": "a73764804f33194133bb9b2f46e06534b76c7fa54819ca29396884848060cdd3"
+        },
+        "T_lofo": {
+          "path": "C:\\Users\\Omkar Joshi\\Desktop\\Code Repositories\\Project Repos\\SQLi Hybrid Fusion\\data\\processed\\lofo\\F4\\T_lofo.parquet",
+          "rows": 9000,
+          "sha256": "bf67545d4d7568d91a9a0750e472ad4b7293966f722f4bd236d8e47b5a7e1007"
+        }
+      },
+      "splits": {
+        "D_train": {
+          "by_domain": {
+            "B_Sakila": {
+              "benign": {
+                "attack_id_cap": null,
+                "available_at_selected_cap": 8757,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 0,
+                "distinct_query_template_ids": 28,
+                "realized_n": 6667,
+                "realized_rows": 6667,
+                "satisfied": true,
+                "target_n": 6667,
+                "template_id_cap": 400
+              },
+              "malicious": {
+                "attack_id_cap": 50,
+                "available_at_selected_cap": 3412,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 108,
+                "distinct_query_template_ids": 24,
+                "realized_n": 3334,
+                "realized_rows": 3334,
+                "satisfied": true,
+                "target_n": 3334,
+                "template_id_cap": 400
+              }
+            },
+            "C_AdventureWorks": {
+              "benign": {
+                "attack_id_cap": null,
+                "available_at_selected_cap": 11563,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 0,
+                "distinct_query_template_ids": 40,
+                "realized_n": 6667,
+                "realized_rows": 6667,
+                "satisfied": true,
+                "target_n": 6667,
+                "template_id_cap": 400
+              },
+              "malicious": {
+                "attack_id_cap": 50,
+                "available_at_selected_cap": 4238,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 170,
+                "distinct_query_template_ids": 37,
+                "realized_n": 3333,
+                "realized_rows": 3333,
+                "satisfied": true,
+                "target_n": 3333,
+                "template_id_cap": 400
+              }
+            },
+            "D_OracleHR": {
+              "benign": {
+                "attack_id_cap": null,
+                "available_at_selected_cap": 131126,
+                "cap_level_index": 2,
+                "distinct_attack_ids": 0,
+                "distinct_query_template_ids": 20,
+                "realized_n": 6666,
+                "realized_rows": 6666,
+                "satisfied": true,
+                "target_n": 6666,
+                "template_id_cap": null
+              },
+              "malicious": {
+                "attack_id_cap": 50,
+                "available_at_selected_cap": 3398,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 91,
+                "distinct_query_template_ids": 17,
+                "realized_n": 3333,
+                "realized_rows": 3333,
+                "satisfied": true,
+                "target_n": 3333,
+                "template_id_cap": 400
+              }
+            }
+          },
+          "distinct_attack_ids": 234,
+          "distinct_query_template_ids": 88,
+          "domains": [
+            "B_Sakila",
+            "C_AdventureWorks",
+            "D_OracleHR"
+          ],
+          "downscaled": false,
+          "realized_benign": 20000,
+          "realized_malicious": 10000,
+          "realized_total": 30000,
+          "split_name": "lofo_F4_D_train",
+          "target_benign": 20000,
+          "target_malicious": 10000,
+          "target_ratio_ben_to_mal": 2
+        },
+        "D_val": {
+          "by_domain": {
+            "B_Sakila": {
+              "benign": {
+                "attack_id_cap": null,
+                "available_at_selected_cap": 2104,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 0,
+                "distinct_query_template_ids": 6,
+                "realized_n": 1800,
+                "realized_rows": 1800,
+                "satisfied": true,
+                "target_n": 1800,
+                "template_id_cap": 400
+              },
+              "malicious": {
+                "attack_id_cap": 50,
+                "available_at_selected_cap": 855,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 24,
+                "distinct_query_template_ids": 6,
+                "realized_n": 200,
+                "realized_rows": 200,
+                "satisfied": true,
+                "target_n": 200,
+                "template_id_cap": 400
+              }
+            },
+            "C_AdventureWorks": {
+              "benign": {
+                "attack_id_cap": null,
+                "available_at_selected_cap": 2327,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 0,
+                "distinct_query_template_ids": 8,
+                "realized_n": 1800,
+                "realized_rows": 1800,
+                "satisfied": true,
+                "target_n": 1800,
+                "template_id_cap": 400
+              },
+              "malicious": {
+                "attack_id_cap": 50,
+                "available_at_selected_cap": 711,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 26,
+                "distinct_query_template_ids": 6,
+                "realized_n": 200,
+                "realized_rows": 200,
+                "satisfied": true,
+                "target_n": 200,
+                "template_id_cap": 400
+              }
+            },
+            "D_OracleHR": {
+              "benign": {
+                "attack_id_cap": null,
+                "available_at_selected_cap": 5806,
+                "cap_level_index": 2,
+                "distinct_attack_ids": 0,
+                "distinct_query_template_ids": 4,
+                "realized_n": 1800,
+                "realized_rows": 1800,
+                "satisfied": true,
+                "target_n": 1800,
+                "template_id_cap": null
+              },
+              "malicious": {
+                "attack_id_cap": 50,
+                "available_at_selected_cap": 874,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 19,
+                "distinct_query_template_ids": 5,
+                "realized_n": 200,
+                "realized_rows": 200,
+                "satisfied": true,
+                "target_n": 200,
+                "template_id_cap": 400
+              }
+            }
+          },
+          "distinct_attack_ids": 56,
+          "distinct_query_template_ids": 20,
+          "domains": [
+            "B_Sakila",
+            "C_AdventureWorks",
+            "D_OracleHR"
+          ],
+          "downscaled": false,
+          "realized_benign": 5400,
+          "realized_malicious": 600,
+          "realized_total": 6000,
+          "split_name": "lofo_F4_D_val",
+          "target_benign": 5400,
+          "target_malicious": 600,
+          "target_ratio_ben_to_mal": 9
+        },
+        "T_lofo": {
+          "by_domain": {
+            "A_OurAirports": {
+              "benign": {
+                "attack_id_cap": null,
+                "available_at_selected_cap": 8400,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 0,
+                "distinct_query_template_ids": 21,
+                "realized_n": 8100,
+                "realized_rows": 8100,
+                "satisfied": true,
+                "target_n": 8100,
+                "template_id_cap": 400
+              },
+              "malicious": {
+                "attack_id_cap": 50,
+                "available_at_selected_cap": 4867,
+                "cap_level_index": 0,
+                "distinct_attack_ids": 113,
+                "distinct_query_template_ids": 44,
+                "realized_n": 900,
+                "realized_rows": 900,
+                "satisfied": true,
+                "target_n": 900,
+                "template_id_cap": 400
+              }
+            }
+          },
+          "distinct_attack_ids": 113,
+          "distinct_query_template_ids": 47,
+          "domains": [
+            "A_OurAirports"
+          ],
+          "downscaled": false,
+          "realized_benign": 8100,
+          "realized_malicious": 900,
+          "realized_total": 9000,
+          "split_name": "lofo_F4_T_lofo",
+          "target_benign": 8100,
+          "target_malicious": 900,
+          "target_ratio_ben_to_mal": 9
+        }
+      }
+    }
+  },
+  "gate1_passed": true,
+  "gate1_verification": {
+    "lofo_folds": {
+      "F1": {
+        "held_out_family_in_train_or_val": 0,
+        "train_val_attack_id_overlap": 0,
+        "train_val_norm_hash_overlap": 0,
+        "train_val_template_overlap": 0
+      },
+      "F2": {
+        "held_out_family_in_train_or_val": 0,
+        "train_val_attack_id_overlap": 0,
+        "train_val_norm_hash_overlap": 0,
+        "train_val_template_overlap": 0
+      },
+      "F4": {
+        "held_out_family_in_train_or_val": 0,
+        "train_val_attack_id_overlap": 0,
+        "train_val_norm_hash_overlap": 0,
+        "train_val_template_overlap": 0
+      }
+    },
+    "passed": true
+  },
+  "hard_gpu_folds": [
+    "F2",
+    "F4"
+  ],
+  "lofo_benign_pool": "A_ben_2",
+  "lofo_test_domain": "A_OurAirports",
+  "seed": 42,
+  "spec_version": "3.1"
+}

@@ -1,0 +1,13 @@
+# Default repository-relative paths.
+# Override per machine (e.g., Google Drive on Colab) via environment variables:
+#   SQLI_DATA_DIR       -> overrides data_dir (and defaults raw/processed beneath it)
+#   SQLI_ARTIFACTS_DIR  -> overrides artifacts_dir
+#   SQLI_MANIFESTS_DIR  -> overrides manifests_dir
+#   SQLI_RESULTS_DIR    -> overrides results_dir
+
+data_dir: "data"
+raw_data_dir: "data/raw"
+processed_data_dir: "data/processed"
+artifacts_dir: "artifacts"
+manifests_dir: "manifests"
+results_dir: "results"

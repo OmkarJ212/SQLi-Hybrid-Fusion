@@ -1,0 +1,59 @@
+# Exact RFC canonicalization & k=30 lexical branch parameters (SQLi_Hybrid_Spec.md v3.1 §2)
+
+# Non-oracle canonicalization & tokenization
+l_max_lex_bytes: 4096
+decode_max_depth: 2
+l_max_tokens: 192
+single_param_head: 128
+single_param_tail: 62
+allow_oracle_decoders: false
+
+# Block A: Out-of-fold overlap-penalized language-mixture scores
+oof_folds: 5
+oof_group_cols: ["query_template_id", "attack_id"]
+laplace_beta: 1.0
+beta_shrinkage_num: 0.50
+beta_shrinkage_den: 1.00
+window_size: 8
+ovr_sql_weight_thresh: 1.0
+eps: 1.0e-8
+
+# Static lexicon & Aho-Corasick inventory
+lexicon_sizes:
+  v_sql: 140
+  v_http: 85
+  v_ovr: 16
+
+ac_categories:
+  C1: 35
+  C2: 40
+  C3: 35
+  C4: 35
+  C5: 30
+
+ac_total_patterns: 175
+ac_allowed_weights: [1.0, 2.0, 3.0]
+ac_alpha_boundary_max_len: 6
+allow_xss_signatures: false
+
+# Exact lexical feature vector & non-collapsing scaling
+feature_dim: 30
+block_dims:
+  block_a: 8
+  block_b: 10
+  block_c: 12
+scaler_sigma_floor: 0.05
+scaler_constant_mask_eps: 1.0e-6
+scaler_tanh_bound: 5.0
+use_cross_feature_layernorm: false
+
+# Stage-0 char n-gram TF-IDF baseline (B0b)
+tfidf:
+  analyzer: "char"
+  ngram_range: [3, 5]
+  max_features: 50000
+  sublinear_tf: true
+  logreg_c: 1.0
+  class_weight:
+    0: 1
+    1: 2

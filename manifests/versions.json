@@ -1,0 +1,112 @@
+{
+  "config_hash": "a952eee6f1a79e9f1d084f6a8af3dfc87af2f572a78d5c8a54378ecd1703abe6",
+  "created_at": "2027-01-01T09:03:40+00:00",
+  "external_baseline": {
+    "commit_sha": "eb638e6a97ea513ecb49915930bf42fc84c7fa0d",
+    "effective_baseline_label": "B0_Nitvob_Repro",
+    "error": null,
+    "owner": "nitvob",
+    "pretrained_weights_hosted": false,
+    "repo": "sqli-detector",
+    "repo_url": "https://github.com/nitvob/sqli-detector",
+    "root_files": [
+      ".gitignore",
+      "README.md",
+      "SQL Query Dataset.csv",
+      "SQL_Injection_Detection_BERT.ipynb",
+      "report.pdf"
+    ],
+    "source": "github_api",
+    "weight_files": []
+  },
+  "local_external_assets": {
+    "hard_negatives": {
+      "XSS_dataset.csv": {
+        "sha256": "1890838860bc48b5e2522d6b6e5528ae52ebee0a1ba239e4a1856d1422444e92",
+        "size_bytes": 1665313
+      },
+      "ag_news_test.csv": {
+        "sha256": "521465c2428ed7f02f8d6db6ffdd4b5447c1c701962353eb2c40d548c3c85699",
+        "size_bytes": 1857427
+      },
+      "httpparams2015_payload_full.csv": {
+        "sha256": "a4e62ba13435ad3dd583c5790db2175629020fc41c56e1b26baa02a9ae45f03d",
+        "size_bytes": 1996540
+      },
+      "normalTrafficTest.txt": {
+        "sha256": "f4526669566789be7fd99f79e1bc2989ab39e74ab7ed5d667621fe23dce4ea6f",
+        "size_bytes": 20599204
+      }
+    },
+    "nitvob": {
+      "SQL_Injection_Detection_BERT.ipynb": {
+        "sha256": "3b98c787b188cbb13f04de0630ebbdbcc730ec32cec80265937cfef646643b0d",
+        "size_bytes": 567165
+      },
+      "SQL_Query_Dataset.csv": {
+        "sha256": "71556dba9ad616750ad1b1c700dcc8b4e800285b583c20485b375f14d1dd0612",
+        "size_bytes": 2253130
+      }
+    }
+  },
+  "pinned_at": "2027-01-01T09:03:40+00:00",
+  "spec_version": "3.1",
+  "zenodo": {
+    "api_url": "https://zenodo.org/api/records/19627322",
+    "doi": "10.5281/zenodo.19627322",
+    "error": null,
+    "files": [
+      {
+        "checksum": "md5:621e2d414f5d94853fb6dce63ae4d1cb",
+        "filename": "a-a.csv",
+        "in_domain_csv_map": true,
+        "size_bytes": 314230801
+      },
+      {
+        "checksum": "md5:e25c4af278e0891ba1a890dbe4350b9d",
+        "filename": "abc-d.csv",
+        "in_domain_csv_map": false,
+        "size_bytes": 233392756
+      },
+      {
+        "checksum": "md5:d835e3ee3e1ae49174383bdfb4a8e0de",
+        "filename": "abd-c.csv",
+        "in_domain_csv_map": false,
+        "size_bytes": 331802795
+      },
+      {
+        "checksum": "md5:a732a37f2b96707ce4ec817ada8608c0",
+        "filename": "acd-b.csv",
+        "in_domain_csv_map": false,
+        "size_bytes": 274817552
+      },
+      {
+        "checksum": "md5:034e349264b79da5211a2dbc7bcf1ca3",
+        "filename": "b-b.csv",
+        "in_domain_csv_map": true,
+        "size_bytes": 271108203
+      },
+      {
+        "checksum": "md5:05bf14aab7a6352c70e565e33df63710",
+        "filename": "bcd-a.csv",
+        "in_domain_csv_map": false,
+        "size_bytes": 310825615
+      },
+      {
+        "checksum": "md5:633d7b23e05a670a97e5f2206057e675",
+        "filename": "c-c.csv",
+        "in_domain_csv_map": true,
+        "size_bytes": 338373492
+      },
+      {
+        "checksum": "md5:c7212b48154496e459946148c3e809d6",
+        "filename": "d-d.csv",
+        "in_domain_csv_map": true,
+        "size_bytes": 227017688
+      }
+    ],
+    "record_id": "19627322",
+    "source": "zenodo_api",
+    "title": "Superviz26-SQL: Cross-domain SQL Attack Detection Dataset"
+  }
+}

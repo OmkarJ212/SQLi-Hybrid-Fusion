@@ -1,0 +1,61 @@
+# Unified training loss, differential-LR schedule & hyperparameters (SQLi_Hybrid_Spec.md v3.1 §3.2)
+
+seeds: [42, 1337, 2026]
+descriptive_seed: 42
+
+# Unified primary classification loss across ALL trainable models
+loss:
+  type: "bce_with_logits"
+  pos_weight: 2.0
+
+# Transformer & hybrid training schedule (identical across B2, H1, A1–A3, H2)
+transformer:
+  backbone: "bert-base-uncased"
+  epochs: 4
+  batch_size_phys: 32
+  grad_accum_steps: 2
+  batch_size_eff: 64
+  drop_last: true
+  lr_bert_top: 2.0e-5
+  layer_lr_decay: 0.95
+  lr_embeddings: 1.0e-5
+  lr_head: 3.0e-4
+  warmup_ratio: 0.10
+  min_lr: 1.0e-6
+  weight_decay: 0.01
+  betas: [0.9, 0.999]
+  adam_eps: 1.0e-8
+  grad_clip: 1.0
+  val_interval_epochs: 0.5
+  early_stop_metric: "pr_auc"
+  early_stop_patience: 4
+
+# Lexical-only MLP baseline (B1)
+lexical_mlp:
+  epochs: 15
+  batch_size: 128
+  lr: 1.0e-3
+  min_lr: 1.0e-5
+  weight_decay: 0.01
+
+# LightGBM tabular control (C2)
+lightgbm:
+  max_depth: 6
+  num_leaves: 31
+  scale_pos_weight: 2.0
+
+# Hybrid architecture & regularization defaults (H2_Gated_Hybrid)
+hybrid_defaults:
+  d1: 128
+  d2: 128
+  bert_bottleneck_hidden: 256
+  bert_dropout: 0.20
+  lex_dropout: 0.15
+  gate_dropout: 0.15
+  head_dropout: 0.20
+  head_hidden: 64
+  p_drop_bert: 0.20
+  p_drop_lex: 0.10
+  lambda_bert: 0.20
+  lambda_lex: 0.30
+  lambda_gate: 0.05

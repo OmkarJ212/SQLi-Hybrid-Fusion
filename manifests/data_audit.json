@@ -1,0 +1,476 @@
+{
+  "admin_template_exclusion": {
+    "expected_shared": 14,
+    "remaining_rows": 3962285,
+    "remaining_templates_by_domain": {
+      "A_OurAirports": 51,
+      "B_Sakila": 43,
+      "C_AdventureWorks": 62,
+      "D_OracleHR": 32
+    },
+    "removed_by_reason": {
+      "cross_domain_shared": [],
+      "name_match": [
+        "AW-admin1",
+        "AW-admin10",
+        "AW-admin11",
+        "AW-admin12",
+        "AW-admin13",
+        "AW-admin14",
+        "AW-admin2",
+        "AW-admin3",
+        "AW-admin4",
+        "AW-admin5",
+        "AW-admin6",
+        "AW-admin7",
+        "AW-admin8",
+        "AW-admin9",
+        "OHR-admin1",
+        "OHR-admin10",
+        "OHR-admin11",
+        "OHR-admin12",
+        "OHR-admin13",
+        "OHR-admin14",
+        "OHR-admin2",
+        "OHR-admin3",
+        "OHR-admin4",
+        "OHR-admin5",
+        "OHR-admin6",
+        "OHR-admin7",
+        "OHR-admin8",
+        "OHR-admin9",
+        "airport-admin1",
+        "airport-admin10",
+        "airport-admin11",
+        "airport-admin12",
+        "airport-admin13",
+        "airport-admin14",
+        "airport-admin2",
+        "airport-admin3",
+        "airport-admin4",
+        "airport-admin5",
+        "airport-admin6",
+        "airport-admin7",
+        "airport-admin8",
+        "airport-admin9",
+        "sakila-admin1",
+        "sakila-admin10",
+        "sakila-admin11",
+        "sakila-admin12",
+        "sakila-admin13",
+        "sakila-admin14",
+        "sakila-admin2",
+        "sakila-admin3",
+        "sakila-admin4",
+        "sakila-admin5",
+        "sakila-admin6",
+        "sakila-admin7",
+        "sakila-admin8",
+        "sakila-admin9"
+      ],
+      "statement_type_admin": [
+        "AW-admin1",
+        "AW-admin10",
+        "AW-admin11",
+        "AW-admin12",
+        "AW-admin13",
+        "AW-admin14",
+        "AW-admin2",
+        "AW-admin3",
+        "AW-admin4",
+        "AW-admin5",
+        "AW-admin6",
+        "AW-admin7",
+        "AW-admin8",
+        "AW-admin9",
+        "OHR-admin1",
+        "OHR-admin10",
+        "OHR-admin11",
+        "OHR-admin12",
+        "OHR-admin13",
+        "OHR-admin14",
+        "OHR-admin2",
+        "OHR-admin3",
+        "OHR-admin4",
+        "OHR-admin5",
+        "OHR-admin6",
+        "OHR-admin7",
+        "OHR-admin8",
+        "OHR-admin9",
+        "airport-admin1",
+        "airport-admin10",
+        "airport-admin11",
+        "airport-admin12",
+        "airport-admin13",
+        "airport-admin14",
+        "airport-admin2",
+        "airport-admin3",
+        "airport-admin4",
+        "airport-admin5",
+        "airport-admin6",
+        "airport-admin7",
+        "airport-admin8",
+        "airport-admin9",
+        "sakila-admin1",
+        "sakila-admin10",
+        "sakila-admin11",
+        "sakila-admin12",
+        "sakila-admin13",
+        "sakila-admin14",
+        "sakila-admin2",
+        "sakila-admin3",
+        "sakila-admin4",
+        "sakila-admin5",
+        "sakila-admin6",
+        "sakila-admin7",
+        "sakila-admin8",
+        "sakila-admin9"
+      ]
+    },
+    "removed_rows": 36830,
+    "removed_template_count": 56,
+    "removed_template_ids": [
+      "AW-admin1",
+      "AW-admin10",
+      "AW-admin11",
+      "AW-admin12",
+      "AW-admin13",
+      "AW-admin14",
+      "AW-admin2",
+      "AW-admin3",
+      "AW-admin4",
+      "AW-admin5",
+      "AW-admin6",
+      "AW-admin7",
+      "AW-admin8",
+      "AW-admin9",
+      "OHR-admin1",
+      "OHR-admin10",
+      "OHR-admin11",
+      "OHR-admin12",
+      "OHR-admin13",
+      "OHR-admin14",
+      "OHR-admin2",
+      "OHR-admin3",
+      "OHR-admin4",
+      "OHR-admin5",
+      "OHR-admin6",
+      "OHR-admin7",
+      "OHR-admin8",
+      "OHR-admin9",
+      "airport-admin1",
+      "airport-admin10",
+      "airport-admin11",
+      "airport-admin12",
+      "airport-admin13",
+      "airport-admin14",
+      "airport-admin2",
+      "airport-admin3",
+      "airport-admin4",
+      "airport-admin5",
+      "airport-admin6",
+      "airport-admin7",
+      "airport-admin8",
+      "airport-admin9",
+      "sakila-admin1",
+      "sakila-admin10",
+      "sakila-admin11",
+      "sakila-admin12",
+      "sakila-admin13",
+      "sakila-admin14",
+      "sakila-admin2",
+      "sakila-admin3",
+      "sakila-admin4",
+      "sakila-admin5",
+      "sakila-admin6",
+      "sakila-admin7",
+      "sakila-admin8",
+      "sakila-admin9"
+    ]
+  },
+  "config_hash": "a952eee6f1a79e9f1d084f6a8af3dfc87af2f572a78d5c8a54378ecd1703abe6",
+  "created_at": "2027-01-01T09:05:52+00:00",
+  "cross_label_conflict_purge": {
+    "conflicting_norm_hashes": 8,
+    "purged_rows_benign": 1682,
+    "purged_rows_malicious": 8,
+    "purged_rows_total": 1690,
+    "remaining_rows": 3960549,
+    "sample_conflicting_x_norm": [
+      "44 5",
+      "touring frames",
+      "sigal 6100.00",
+      "36 370",
+      "41 153",
+      "3066",
+      "9472",
+      "3201"
+    ]
+  },
+  "hard_negatives": {
+    "by_stratum": {
+      "H1_xss": 1000,
+      "H2_http": 967,
+      "H3_english": 1000
+    },
+    "canonicalization": {
+      "dropped_empty_x_norm": 0,
+      "dropped_empty_x_raw": 0,
+      "initial_rows": 12000,
+      "retained_rows": 12000
+    },
+    "loader_details": {
+      "expected_paths": {
+        "H1_xss": "C:\\Users\\Omkar Joshi\\Desktop\\Code Repositories\\Project Repos\\SQLi Hybrid Fusion\\data\\raw\\hard_negatives\\*xss*.csv",
+        "H2_http_csic2010": "C:\\Users\\Omkar Joshi\\Desktop\\Code Repositories\\Project Repos\\SQLi Hybrid Fusion\\data\\raw\\hard_negatives\\normalTrafficTest.txt",
+        "H2_http_params2015": "C:\\Users\\Omkar Joshi\\Desktop\\Code Repositories\\Project Repos\\SQLi Hybrid Fusion\\data\\raw\\hard_negatives\\*httpparams*.csv",
+        "H3_ag_news_test": "C:\\Users\\Omkar Joshi\\Desktop\\Code Repositories\\Project Repos\\SQLi Hybrid Fusion\\data\\raw\\hard_negatives\\*ag_news*test*.csv"
+      },
+      "hard_negatives_dir": "C:\\Users\\Omkar Joshi\\Desktop\\Code Repositories\\Project Repos\\SQLi Hybrid Fusion\\data\\raw\\hard_negatives",
+      "missing_files": [],
+      "missing_strata": [],
+      "seed": 42,
+      "status": "complete",
+      "strata": {
+        "H1_xss": {
+          "available": 7373,
+          "files_used": [
+            "XSS_dataset.csv"
+          ],
+          "sampled": 4000,
+          "status": "complete",
+          "target": 4000
+        },
+        "H2_http": {
+          "available": 63304,
+          "csic2010": {
+            "available": 44000,
+            "files": [
+              "normalTrafficTest.txt"
+            ],
+            "sampled": 2000,
+            "target": 2000
+          },
+          "httpparams2015": {
+            "available": 19304,
+            "files": [
+              "httpparams2015_payload_full.csv"
+            ],
+            "sampled": 2000,
+            "target": 2000
+          },
+          "sampled": 4000,
+          "status": "complete",
+          "target": 4000
+        },
+        "H3_english": {
+          "ag_news_test": {
+            "available": 4971,
+            "files": [
+              "ag_news_test.csv"
+            ],
+            "sampled": 3342
+          },
+          "available": 5629,
+          "domain_a_ben_3": {
+            "available": 658,
+            "sampled": 658
+          },
+          "sampled": 4000,
+          "status": "complete",
+          "target": 4000
+        }
+      },
+      "synthetic_rows_created": 0,
+      "target_per_stratum": 4000,
+      "total_rows": 12000
+    },
+    "status": "complete",
+    "total_rows": 2967
+  },
+  "ingestion": {
+    "canonicalization": {
+      "dropped_empty_x_norm": 0,
+      "dropped_empty_x_raw": 46,
+      "initial_rows": 3962285,
+      "retained_rows": 3962239
+    },
+    "insider_rows_excluded": 885,
+    "raw_rows_before_insider_filter": 4000000,
+    "rows_after_group_dedup": 1885620,
+    "rows_before_group_dedup": 3960549
+  },
+  "insider_audit": {
+    "exclude_insider": true,
+    "final_counts_by_domain": {
+      "A_OurAirports": {
+        "benign": 899842,
+        "malicious": 99822,
+        "total": 999664
+      },
+      "B_Sakila": {
+        "benign": 899399,
+        "malicious": 100478,
+        "total": 999877
+      },
+      "C_AdventureWorks": {
+        "benign": 899310,
+        "malicious": 100557,
+        "total": 999867
+      },
+      "D_OracleHR": {
+        "benign": 899308,
+        "malicious": 100399,
+        "total": 999707
+      }
+    },
+    "full_query_excluded": true,
+    "insider_audit": {
+      "attack_label_value_counts": {
+        "attack_stage": {
+          "exploit": 301554,
+          "recon": 100587
+        },
+        "attack_technique": {
+          "boolean": 295429,
+          "error": 44698,
+          "inline": 4394,
+          "insider": 885,
+          "stacked": 14203,
+          "time": 18745,
+          "union": 23787
+        },
+        "statement_type": {
+          "delete": 51470,
+          "insert": 122062,
+          "insider": 885,
+          "select": 140396,
+          "update": 87328
+        }
+      },
+      "by_domain": {
+        "A_OurAirports": 336,
+        "B_Sakila": 123,
+        "C_AdventureWorks": 133,
+        "D_OracleHR": 293
+      },
+      "rule_hits": {
+        "attack_id_contains_insider": 0,
+        "attack_stage_contains_insider": 0,
+        "attack_technique_contains_insider": 885,
+        "statement_type_equals_internal": 0
+      },
+      "sample_user_inputs": {
+        "A_OurAirports": [
+          ""
+        ],
+        "B_Sakila": [
+          ""
+        ],
+        "C_AdventureWorks": [
+          ""
+        ],
+        "D_OracleHR": [
+          ""
+        ]
+      },
+      "total_insider_rows": 885,
+      "total_malicious_rows": 402141
+    },
+    "non_test_rows_remaining": 0,
+    "raw_attack_stage_counts": {
+      "": 3597859,
+      "exploit": 301554,
+      "recon": 100587
+    },
+    "raw_attack_technique_counts": {
+      "": 3597859,
+      "boolean": 295429,
+      "error": 44698,
+      "inline": 4394,
+      "insider": 885,
+      "stacked": 14203,
+      "time": 18745,
+      "union": 23787
+    },
+    "raw_statement_type_counts": {
+      "admin": 36830,
+      "delete": 379377,
+      "insert": 481277,
+      "insider": 885,
+      "select": 2659301,
+      "update": 442330
+    },
+    "raw_tamper_method_counts": {
+      "": 3597859,
+      "commentbeforeparentheses": 13127,
+      "equaltolike": 67501,
+      "lowercase": 82309,
+      "multiplespaces": 45703,
+      "none": 885,
+      "randomcase": 83791,
+      "sleep2getlock": 51513,
+      "space2comment": 37749,
+      "space2mysqlblank": 19563
+    },
+    "rows_after_insider_filter": 3999115,
+    "rows_before_insider_filter": 4000000,
+    "rows_excluded_insider": 885,
+    "split_counts_by_domain": {
+      "A_OurAirports": {
+        "csv_filename": "a-a.csv",
+        "other_split_rows_seen": 0,
+        "test_rows_seen": 1000000,
+        "total_rows_seen": 1100000,
+        "train_rows_seen": 100000
+      },
+      "B_Sakila": {
+        "csv_filename": "b-b.csv",
+        "other_split_rows_seen": 0,
+        "test_rows_seen": 1000000,
+        "total_rows_seen": 1100000,
+        "train_rows_seen": 100000
+      },
+      "C_AdventureWorks": {
+        "csv_filename": "c-c.csv",
+        "other_split_rows_seen": 0,
+        "test_rows_seen": 1000000,
+        "total_rows_seen": 1100000,
+        "train_rows_seen": 100000
+      },
+      "D_OracleHR": {
+        "csv_filename": "d-d.csv",
+        "other_split_rows_seen": 0,
+        "test_rows_seen": 1000000,
+        "total_rows_seen": 1100000,
+        "train_rows_seen": 100000
+      }
+    },
+    "total_other_split_rows_seen": 0,
+    "total_rows_seen": 4400000,
+    "total_test_rows_seen": 4000000,
+    "total_train_rows_seen": 400000,
+    "usecols": [
+      "label",
+      "user_inputs",
+      "attack_stage",
+      "tamper_method",
+      "attack_status",
+      "statement_type",
+      "query_template_id",
+      "attack_id",
+      "attack_technique",
+      "split"
+    ],
+    "zenodo_record_id": "19627322"
+  },
+  "seed": 42,
+  "spec_version": "3.1",
+  "suspicious_attack_audit": {
+    "exported_rows": 200,
+    "out_csv": "C:\\Users\\Omkar Joshi\\Desktop\\Code Repositories\\Project Repos\\SQLi Hybrid Fusion\\manifests\\suspicious_attack_audit.csv",
+    "suspicious_rate": 0.012154577717521334,
+    "total_attacks": 401248,
+    "total_suspicious_rows": 4877
+  }
+}

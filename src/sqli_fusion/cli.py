@@ -1,0 +1,271 @@
+"""Unified command-line interface for SQLi Hybrid Fusion."""
+
+from __future__ import annotations
+
+import argparse
+from pathlib import Path
+from typing import Sequence
+
+from sqli_fusion import SPEC_VERSION, __version__
+from sqli_fusion.config import compute_config_hash, load_config, validate_config
+from sqli_fusion.data.splits import build_standard_and_lofo_splits
+from sqli_fusion.models.registry import load_model_specs
+from sqli_fusion.provenance import make_run_id, read_json
+
+SUITE_TRAINING_MODELS: dict[str, list[str]] = {
+    "primary": ["B2_BERT_Retrained", "H1_Symmetric_Concat", "H2_Gated_Hybrid"],
+    "descriptive": ["A1_GateOnly", "A2_Gate_ModDrop", "A3_Gate_ModDrop_Aux", "C4_BERT_Raw"],
+    "stage0": ["B0_Nitvob_OffShelf", "B0b_CharTFIDF_LR", "B1_Lexical_Only", "C2_B1_LightGBM"],
+    "control": ["C1_B0_on_x_norm", "C2_B1_LightGBM", "C3_LateFusion_Stack", "C4_BERT_Raw"],
+}
+
+
+def _cmd_check_config(args: argparse.Namespace) -> int:
+    cfg = load_config(Path(args.config_dir) if args.config_dir else None)
+    summaries = validate_config(cfg)
+    cfg_hash = compute_config_hash(cfg)
+    specs = load_model_specs(cfg)
+
+    print(f"SQLi Hybrid Fusion v{__version__} | Spec v{SPEC_VERSION}")
+    print(f"config_hash: {cfg_hash}")
+    print(f"data_dir:      {cfg.paths.data_dir}")
+    print(f"artifacts_dir: {cfg.paths.artifacts_dir}")
+    print(f"manifests_dir: {cfg.paths.manifests_dir}")
+    print(f"results_dir:   {cfg.paths.results_dir}")
+    print("Template feasibility (cap=400):")
+    for line in summaries:
+        print(f"  - {line}")
+    print(f"Registered models ({len(specs)}): {', '.join(specs.keys())}")
+    return 0
+
+
+def _cmd_status(args: argparse.Namespace) -> int:
+    cfg = load_config(Path(args.config_dir) if args.config_dir else None)
+    manifests = (
+        sorted(
+            p
+            for p in cfg.paths.manifests_dir.iterdir()
+            if p.is_file() and p.suffix in {".json", ".csv"}
+        )
+        if cfg.paths.manifests_dir.is_dir()
+        else []
+    )
+    print(f"Manifests ({len(manifests)}) in {cfg.paths.manifests_dir}:")
+    for manifest in manifests:
+        print(f"  - {manifest.name}")
+
+    runs_dir = cfg.paths.runs_dir
+    status_files = sorted(runs_dir.glob("*/status.json")) if runs_dir.is_dir() else []
+    print(f"Tracked runs ({len(status_files)}) in {runs_dir}:")
+    if not status_files:
+        print("  (none yet)")
+        return 0
+    for status_file in status_files:
+        record = read_json(status_file)
+        print(
+            f"  - {record.get('run_id', status_file.parent.name)} "
+            f"[{record.get('state', 'UNKNOWN')}] updated={record.get('updated_at', 'n/a')}"
+        )
+    return 0
+
+
+def _cmd_audit(args: argparse.Namespace) -> int:
+    cfg = load_config(Path(args.config_dir) if args.config_dir else None)
+    validate_config(cfg)
+
+    if args.dry_run:
+        fast_folds = cfg.data["lofo"]["fast_folds"]
+        print(
+            f"[DRY RUN] Stage=audit seed={args.seed} download={args.download} "
+            f"skip_hard_negatives={args.skip_hard_negatives}"
+        )
+        print(f"[DRY RUN] raw_data_dir={cfg.paths.raw_data_dir}")
+        print(f"[DRY RUN] processed_data_dir={cfg.paths.processed_data_dir}")
+        print(f"[DRY RUN] manifests_dir={cfg.paths.manifests_dir}")
+        print("[DRY RUN] Planned actions:")
+        if args.download:
+            print("  - Download Superviz26-SQL from Zenodo into raw_data_dir")
+        print("  - Pin external baseline/dataset versions -> versions.json")
+        print(
+            "  - Audit insider rows, purge cross-label norm_hash conflicts, "
+            "exclude admin templates"
+        )
+        print("  - Export suspicious_attack_audit.csv and empirical tamper_audit.json")
+        print(
+            "  - Freeze standard splits "
+            "(D_train, D_val, T_unseen_tamper, T_unseen_domain, T_double_ood)"
+        )
+        if not args.skip_hard_negatives:
+            print("  - Ingest and deduplicate T_hard_neg (H1/H2/H3)")
+        print(f"  - Freeze LOFO folds ({', '.join(fast_folds)}) -> lofo_manifest.json")
+        print("  - Run Gate 1 zero-leakage verification assertions")
+        return 0
+
+    result = build_standard_and_lofo_splits(
+        cfg,
+        seed=args.seed,
+        download=args.download,
+        skip_hard_negatives=args.skip_hard_negatives,
+    )
+
+    audit = result["data_audit"]
+    conflict = audit["cross_label_conflict_purge"]
+    admin = audit["admin_template_exclusion"]
+    susp = audit["suspicious_attack_audit"]
+    t_audit = result["tamper_audit"]
+    split_m = result["split_manifest"]
+    lofo_m = result["lofo_manifest"]
+    gate1 = result["gate1_verification"]
+
+    gate1_label = "PASSED" if gate1["passed"] else "FAILED"
+    print(f"Step 1 Audit & Split Freeze Complete | seed={result['seed']} | Gate 1: {gate1_label}")
+    print(f"Manifests: {result['manifests_dir']}")
+    print(f"Parquets:  {result['processed_data_dir']}")
+    print(
+        f"Hygiene:   insider_excluded={audit['ingestion']['insider_rows_excluded']} | "
+        f"conflict_hashes={conflict['conflicting_norm_hashes']} "
+        f"(rows={conflict['purged_rows_total']}) | "
+        f"admin_templates_removed={admin['removed_template_count']} | "
+        f"suspicious_attacks={susp['total_suspicious_rows']}/{susp['total_attacks']} "
+        f"({susp['suspicious_rate']:.2%}) | "
+        f"trivial_tampers={len(t_audit['trivial_tampers'])}/{t_audit['tamper_count']}"
+    )
+    print("\nStandard Splits:")
+    print(
+        f"  {'Split':<18} {'Total':>8} {'Benign':>8} {'Attack':>8} "
+        f"{'Templates':>10} {'AttackIDs':>10} {'Downscaled':>11}"
+    )
+    for name in ("D_train", "D_val", "T_unseen_tamper", "T_unseen_domain", "T_double_ood"):
+        meta = split_m["splits"][name]
+        print(
+            f"  {name:<18} {meta['realized_total']:>8} {meta['realized_benign']:>8} "
+            f"{meta['realized_malicious']:>8} {meta['distinct_query_template_ids']:>10} "
+            f"{meta['distinct_attack_ids']:>10} {str(meta['downscaled']):>11}"
+        )
+    hn_status = split_m["hard_negatives"]
+    print(
+        f"  {'T_hard_neg':<18} status={hn_status.get('status')} "
+        f"rows={hn_status.get('total_rows', 0)}"
+    )
+
+    print("\nLOFO Folds:")
+    print(f"  {'Fold':<6} {'Held-Out Family':<20} {'D_train':>8} {'D_val':>8} {'T_lofo':>8}")
+    for fold in lofo_m["fast_folds"]:
+        fmeta = lofo_m["folds"][fold]
+        fsp = fmeta["splits"]
+        print(
+            f"  {fold:<6} {fmeta['held_out_family']:<20} "
+            f"{fsp['D_train']['realized_total']:>8} "
+            f"{fsp['D_val']['realized_total']:>8} "
+            f"{fsp['T_lofo']['realized_total']:>8}"
+        )
+    return 0
+
+
+def _resolve_train_plan(args: argparse.Namespace, seeds_default: list[int]) -> list[str]:
+    cfg_models = args.models if args.models else SUITE_TRAINING_MODELS[args.suite]
+    seeds = args.seed if args.seed else (
+        [seeds_default[0]] if args.suite == "descriptive" else seeds_default
+    )
+    return [make_run_id(args.protocol, model_id, seed) for model_id in cfg_models for seed in seeds]
+
+
+def _cmd_stub_stage(args: argparse.Namespace, stage_name: str, spec_step: str) -> int:
+    cfg = load_config(Path(args.config_dir) if args.config_dir else None)
+    validate_config(cfg)
+    seeds_default = [int(s) for s in cfg.training["seeds"]]
+
+    if stage_name == "train":
+        run_ids = _resolve_train_plan(args, seeds_default)
+        if args.dry_run:
+            print(f"[DRY RUN] Stage={stage_name} protocol={args.protocol} resume={args.resume}")
+            print(f"[DRY RUN] artifacts_dir={cfg.paths.artifacts_dir}")
+            print(f"[DRY RUN] Planned runs ({len(run_ids)}):")
+            for run_id in run_ids:
+                print(f"  - {run_id}")
+            return 0
+    elif args.dry_run:
+        print(f"[DRY RUN] Stage={stage_name} manifests_dir={cfg.paths.manifests_dir}")
+        print(f"[DRY RUN] results_dir={cfg.paths.results_dir}")
+        return 0
+
+    raise NotImplementedError(
+        f"Stage '{stage_name}' is not implemented yet. "
+        f"Implement in {spec_step} — see SQLi_Hybrid_Spec.md §5."
+    )
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="sqli-fusion",
+        description="SQLi Hybrid Fusion pipeline CLI (Spec v3.1).",
+    )
+    parser.add_argument(
+        "--config-dir",
+        default=None,
+        help="Optional override path to configs/ directory.",
+    )
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    sub.add_parser("check-config", help="Validate all 6 YAML configs and print config_hash.")
+    sub.add_parser("status", help="Inspect manifests and tracked run status files.")
+
+    audit_p = sub.add_parser("audit", help="Step 1: Label/template audit and split freeze.")
+    audit_p.add_argument("--seed", type=int, default=42)
+    audit_p.add_argument(
+        "--download",
+        action="store_true",
+        help="Download Superviz26-SQL from Zenodo into raw_data_dir before auditing.",
+    )
+    audit_p.add_argument(
+        "--skip-hard-negatives",
+        action="store_true",
+        help="Skip ingesting external T_hard_neg sources (H1/H2/H3).",
+    )
+    audit_p.add_argument("--dry-run", action="store_true")
+
+    probe_p = sub.add_parser("probe", help="Step 2: OOF lexical features and Stage-0 probe.")
+    probe_p.add_argument("--seed", type=int, action="append", default=None)
+    probe_p.add_argument("--dry-run", action="store_true")
+
+    train_p = sub.add_parser("train", help="Step 3–4: Train neural/hybrid model suites.")
+    train_p.add_argument(
+        "--suite",
+        choices=sorted(SUITE_TRAINING_MODELS.keys()),
+        default="primary",
+    )
+    train_p.add_argument("--models", nargs="+", default=None)
+    train_p.add_argument("--protocol", default="std")
+    train_p.add_argument("--seed", type=int, action="append", default=None)
+    train_p.add_argument("--resume", action="store_true")
+    train_p.add_argument("--dry-run", action="store_true")
+
+    eval_p = sub.add_parser("evaluate", help="Step 5: Calibration, bootstrapping, and tables.")
+    eval_p.add_argument("--protocol", default="std")
+    eval_p.add_argument("--dry-run", action="store_true")
+
+    fig_p = sub.add_parser("figures", help="Step 6: Render Fig. 1 and Fig. 2.")
+    fig_p.add_argument("--dry-run", action="store_true")
+
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if args.command == "check-config":
+        return _cmd_check_config(args)
+    if args.command == "status":
+        return _cmd_status(args)
+    if args.command == "audit":
+        return _cmd_audit(args)
+    stage_steps = {
+        "probe": "Step 2",
+        "train": "Step 3–4",
+        "evaluate": "Step 5",
+        "figures": "Step 6",
+    }
+    return _cmd_stub_stage(args, args.command, stage_steps[args.command])
+
+
+__all__ = ["SUITE_TRAINING_MODELS", "build_parser", "main"]

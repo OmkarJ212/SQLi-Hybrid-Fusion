@@ -1,0 +1,152 @@
+spec_version: "3.1"
+split_seed: 42
+
+# Dataset & hygiene invariants (SQLi_Hybrid_Spec.md v3.1 §1.1–1.2)
+dataset_name: "Superviz26-SQL"
+zenodo_ids: ["19627322", "21068333"]
+exclude_superviz25: true
+use_only_test_split: true
+input_column: "user_inputs"
+forbidden_input_column: "full_query"
+exclude_insider_rows: true
+purge_cross_label_norm_hash: true
+exclude_shared_admin_templates: true
+expected_shared_admin_templates: 14
+manual_short_attack_audit_size: 200
+manual_audit_max_len: 25
+trivial_tamper_erasure_threshold: 0.80
+
+# Exact non-admin template counts & integer allocations (cap 400 clears every cell)
+domains:
+  A_OurAirports:
+    role: "held_out_test_only"
+    raw_total: 65
+    total: 51
+    ben_pools:
+      A_ben_1: 22
+      A_ben_2: 22
+      A_ben_3: 7
+  B_Sakila:
+    role: "source"
+    raw_total: 57
+    total: 43
+    train: 28
+    val: 6
+    test: 9
+  C_AdventureWorks:
+    role: "source"
+    raw_total: 76
+    total: 62
+    train: 40
+    val: 9
+    test: 13
+  D_OracleHR:
+    role: "source"
+    raw_total: 46
+    total: 32
+    train: 20
+    val: 5
+    test: 7
+
+# Exact split quotas (benign:malicious = 2:1 train, 9:1 val/test)
+splits:
+  D_train:
+    benign: 20000
+    malicious: 10000
+  D_val:
+    benign: 5400
+    malicious: 600
+  T_unseen_tamper:
+    benign: 8100
+    malicious: 900
+  T_unseen_domain:
+    benign: 8100
+    malicious: 900
+  T_double_ood:
+    benign: 8100
+    malicious: 900
+  T_lofo:
+    benign: 8100
+    malicious: 900
+  T_hard_neg:
+    H1_xss: 1000
+    H2_http: 1000
+    H3_english: 1000
+
+# Strictly ordered cap-relaxation fallback hierarchy (disjointness NEVER relaxed)
+caps:
+  attack_id_caps: [50, 100, null]
+  template_id_caps: [400, 800, null]
+  default_attack_id_cap: 50
+  default_template_id_cap: 400
+
+# Hard-negative sources (zero regex/AC pre-filtering on H2)
+hard_negatives:
+  H1_xss_source: "syedsaqlainhussain/cross-site-scripting-xss-dataset-for-deep-learning"
+  H2_http_sources:
+    csic2010: 500
+    httpparams2015: 500
+  H3_english_sources:
+    domain_a_pool: "A_ben_3"
+    supplement: "ag_news_test"
+
+# Exact sqlmap tamper mechanism families (note: chardoubleencode, NOT doubleencode)
+tamper_families:
+  F1_whitespace:
+    - "space2comment"
+    - "space2plus"
+    - "space2hash"
+    - "space2mysqldash"
+    - "space2morecomment"
+    - "space2mysqlblank"
+    - "space2randomblank"
+    - "multiplespaces"
+  F2_comments:
+    - "randomcomments"
+    - "commentbeforeparentheses"
+    - "versionedkeywords"
+    - "versionedmorekeywords"
+    - "halfversionedmorekeywords"
+    - "modsecurityzeroversioned"
+    - "modsecurityversioned"
+  F3_encoding:
+    - "charencode"
+    - "charunicodeencode"
+    - "chardoubleencode"
+    - "percentage"
+    - "apostrophemask"
+    - "unmagicquotes"
+  F4_syntax_rewrite:
+    - "equaltolike"
+    - "between"
+    - "greatest"
+    - "unionalltounion"
+    - "commalesslimit"
+    - "commalessmid"
+    - "ifnull2ifisnull"
+    - "sleep2getlock"
+  F5_case_or_none:
+    - "randomcase"
+    - "uppercase"
+    - "lowercase"
+    - "none"
+
+# Leave-One-Family-Out (LOFO) protocol configuration
+# Note: F3_encoding has 0 rows in Zenodo 19627322 (Superviz26-SQL), so active fast_folds
+# cover the 3 populated obfuscation families (F1, F2, F4).
+lofo:
+  fast_folds: ["F1", "F2", "F4"]
+  hard_gpu_folds: ["F2", "F4"]
+  fold_to_family:
+    F1: "F1_whitespace"
+    F2: "F2_comments"
+    F3: "F3_encoding"
+    F4: "F4_syntax_rewrite"
+  lofo_test_domain: "A_OurAirports"
+  lofo_benign_pool: "A_ben_2"
+  manifest_filename: "lofo_manifest.json"
+
+# External baseline pinning metadata
+external_baseline:
+  repo_url: "https://github.com/nitvob/sqli-detector"
+  repro_label_if_no_weights: "B0_Nitvob_Repro"

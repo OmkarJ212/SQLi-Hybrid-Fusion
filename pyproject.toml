@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sqli-hybrid-fusion"
+version = "0.1.0"
+description = "Hybrid language-mixture, Aho-Corasick, and Transformer gated fusion for SQLi detection."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+# Intentionally omits torch so Colab's pre-installed CUDA PyTorch is never clobbered.
+colab = [
+    "transformers>=4.44",
+    "pyahocorasick>=2.1",
+    "lightgbm>=4.5",
+    "scikit-learn>=1.5",
+    "pandas>=2.2",
+    "pyarrow>=17.0",
+    "matplotlib>=3.9",
+    "seaborn>=0.13",
+    "scipy>=1.13",
+    "tqdm>=4.66",
+]
+full = [
+    "torch>=2.3",
+    "transformers>=4.44",
+    "pyahocorasick>=2.1",
+    "lightgbm>=4.5",
+    "scikit-learn>=1.5",
+    "pandas>=2.2",
+    "pyarrow>=17.0",
+    "matplotlib>=3.9",
+    "seaborn>=0.13",
+    "scipy>=1.13",
+    "tqdm>=4.66",
+]
+
+[project.scripts]
+sqli-fusion = "sqli_fusion.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W"]
