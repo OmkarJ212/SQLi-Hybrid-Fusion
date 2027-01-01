@@ -1,5 +1,7 @@
 # SQLi Hybrid Fusion
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/OmkarJ212/SQLi-Hybrid-Fusion/blob/main/notebooks/colab_gpu_runner.ipynb)
+
 Hybrid **overlap-aware language-mixture + delimiter-agnostic Aho-Corasick + fine-tuned Transformer gated fusion** detector for cross-domain and tamper-obfuscated SQL injection (`SQLi_Hybrid_Spec.md` `v3.1`).
 
 - **Frozen Specification:** [`SQLi_Hybrid_Spec.md`](SQLi_Hybrid_Spec.md)
@@ -25,7 +27,7 @@ python -m pip install -e ".[full,dev]"
 
 ## Quickstart (Google Colab GPU)
 
-Open [`notebooks/colab_gpu_runner.ipynb`](notebooks/colab_gpu_runner.ipynb), set `SQLI_REPO_URL` and `SQLI_GIT_REF` (pinned tag or branch), mount Google Drive, and run cells sequentially. The notebook installs `.[colab,dev]` (preserving Colab's pre-installed CUDA PyTorch) and stores heavy datasets/checkpoints on Drive via:
+Click the **Open in Colab** badge above (or open [`notebooks/colab_gpu_runner.ipynb`](notebooks/colab_gpu_runner.ipynb)), switch **Runtime → Change runtime type → T4 GPU**, mount Google Drive, and run cells sequentially. The notebook installs `.[colab,dev]` (preserving Colab's pre-installed CUDA PyTorch) and stores heavy datasets/checkpoints on Drive via:
 
 - `SQLI_DATA_DIR`
 - `SQLI_ARTIFACTS_DIR`
@@ -53,9 +55,9 @@ Thin numbered wrappers in `scripts/` (`01_audit_splits.py` .. `05_generate_figur
 ## 6-Step Execution & Milestone Checklist
 
 - [x] **Architecture (`v0.1-architecture`):** Packaging, `v3.1` configs, provenance, CI, Colab runner, unit tests
-- [ ] **Step 1 (`v0.2-splits-frozen`):** Audit `insider` rows & `norm_hash` conflicts, exclude 14 admin templates, freeze splits & LOFO manifests, pin `nitvob/sqli-detector`
-- [ ] **Step 2 (`v0.3-stage0-gate`):** Extract OOF `k=30` lexical features & run Stage-0 Char TF-IDF LR difficulty gate (`B0b`, `B1`, `C2`, 4-fold LOFO)
-- [ ] **Step 3 (`v0.4-models-verified`):** Implement `B1/B2/H1/A1–A3/H2`, pass exact param-count tests, run seed-`42` ladder
-- [ ] **Step 4:** Complete 3-seed headline runs (`B2`, `H1`, `H2`) & 2-fold hard-family LOFO (`F2`, `F4`)
+- [x] **Step 1 (`v0.2-splits-frozen`):** Audit `insider` rows & `norm_hash` conflicts, exclude 14 admin templates, freeze splits & LOFO manifests, pin `nitvob/sqli-detector`
+- [x] **Step 2 (`v0.3-stage0-gate`):** Extract OOF `k=30` lexical features & run Stage-0 Char TF-IDF LR difficulty gate (`B0b`, `B1`, `C2`, 3-fold LOFO → `PROCEED_STANDARD_HYBRID`)
+- [x] **Step 3 (`v0.4-models-verified`):** Implement `B1/B2/H1/A1–A3/H2`, pass exact param-count tests, implement resumable trainer & bootstrap evaluator (`51/51` tests passing)
+- [ ] **Step 4 (Colab T4 GPU):** Run 3-seed headline runs (`B2`, `H1`, `H2`), descriptive ladder (`A1–A3`, `C4`), `B0_Nitvob_Repro`, & hard-family LOFO (`F2`, `F4`)
 - [ ] **Step 5:** Calibration, `C3_LateFusion_Stack`, seed-averaged-delta cluster bootstraps, Holm-Bonferroni & non-inferiority gate
 - [ ] **Step 6 (`v1.0-viva-submission`):** Render `Fig. 1` (per-family/LOFO) and `Fig. 2` (regularized `H2` vs. unregularized `A3` gates)

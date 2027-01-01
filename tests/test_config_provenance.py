@@ -169,7 +169,8 @@ def test_colab_notebook_valid_and_portable(repo_root: Path) -> None:
     nb_path = repo_root / "notebooks" / "colab_gpu_runner.ipynb"
     raw = nb_path.read_text(encoding="utf-8")
     assert "C:\\Users\\" not in raw
-    assert "Omkar" not in raw
+    assert "/Users/" not in raw
+    assert "https://github.com/OmkarJ212/SQLi-Hybrid-Fusion.git" in raw
 
     nb = json.loads(raw)
     assert nb["nbformat"] == 4
