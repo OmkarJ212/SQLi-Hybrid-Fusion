@@ -173,5 +173,5 @@ def test_colab_notebook_valid_and_portable(repo_root: Path) -> None:
 
     nb = json.loads(raw)
     assert nb["nbformat"] == 4
-    assert len(nb["cells"]) == 8
+    assert len(nb["cells"]) == 12
     assert any("pip install -q -e '.[colab,dev]'" in "".join(c["source"]) for c in nb["cells"])

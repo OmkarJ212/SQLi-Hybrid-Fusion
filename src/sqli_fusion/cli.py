@@ -266,29 +266,89 @@ def _resolve_train_plan(args: argparse.Namespace, seeds_default: list[int]) -> l
     return [make_run_id(args.protocol, model_id, seed) for model_id in cfg_models for seed in seeds]
 
 
-def _cmd_stub_stage(args: argparse.Namespace, stage_name: str, spec_step: str) -> int:
+def _cmd_train(args: argparse.Namespace) -> int:
     cfg = load_config(Path(args.config_dir) if args.config_dir else None)
     validate_config(cfg)
     seeds_default = [int(s) for s in cfg.training["seeds"]]
+    run_ids = _resolve_train_plan(args, seeds_default)
+    if args.dry_run:
+        print(
+            f"[DRY RUN] Stage=train protocol={args.protocol} resume={args.resume} "
+            f"max_steps={args.max_steps}"
+        )
+        print(f"[DRY RUN] artifacts_dir={cfg.paths.artifacts_dir}")
+        print(f"[DRY RUN] Planned runs ({len(run_ids)}):")
+        for run_id in run_ids:
+            print(f"  - {run_id}")
+        return 0
 
-    if stage_name == "train":
-        run_ids = _resolve_train_plan(args, seeds_default)
-        if args.dry_run:
-            print(f"[DRY RUN] Stage={stage_name} protocol={args.protocol} resume={args.resume}")
-            print(f"[DRY RUN] artifacts_dir={cfg.paths.artifacts_dir}")
-            print(f"[DRY RUN] Planned runs ({len(run_ids)}):")
-            for run_id in run_ids:
-                print(f"  - {run_id}")
-            return 0
-    elif args.dry_run:
-        print(f"[DRY RUN] Stage={stage_name} manifests_dir={cfg.paths.manifests_dir}")
+    from sqli_fusion.training.trainer import train_single_run
+
+    cfg_models = args.models if args.models else SUITE_TRAINING_MODELS[args.suite]
+    seeds = (
+        [int(s) for s in args.seed]
+        if args.seed
+        else ([seeds_default[0]] if args.suite == "descriptive" else seeds_default)
+    )
+    for model_id in cfg_models:
+        for seed in seeds:
+            run_id = make_run_id(args.protocol, model_id, seed)
+            print(f"[train] Starting {run_id} (resume={args.resume}, max_steps={args.max_steps})")
+            train_single_run(
+                protocol=args.protocol,
+                model_id=model_id,
+                seed=seed,
+                cfg=cfg,
+                resume=bool(args.resume),
+                max_steps=args.max_steps,
+            )
+    return 0
+
+
+def _cmd_evaluate(args: argparse.Namespace) -> int:
+    cfg = load_config(Path(args.config_dir) if args.config_dir else None)
+    validate_config(cfg)
+    if args.dry_run:
+        print(
+            f"[DRY RUN] Stage=evaluate protocol={args.protocol} "
+            f"allow_mixed_hashes={args.allow_mixed_hashes}"
+        )
+        print(f"[DRY RUN] manifests_dir={cfg.paths.manifests_dir}")
         print(f"[DRY RUN] results_dir={cfg.paths.results_dir}")
         return 0
 
-    raise NotImplementedError(
-        f"Stage '{stage_name}' is not implemented yet. "
-        f"Implement in {spec_step} — see SQLi_Hybrid_Spec.md §5."
+    from sqli_fusion.evaluation.eval_runner import run_full_evaluation
+
+    summary = run_full_evaluation(
+        cfg,
+        protocol=args.protocol,
+        allow_mixed_hashes=bool(args.allow_mixed_hashes),
     )
+    print(
+        f"Step 5 Evaluation Complete | protocol={summary['protocol']} | "
+        f"runs={summary['runs_evaluated']} | "
+        f"confirmatory={summary['confirmatory_status']}"
+    )
+    for key, path in summary["outputs"].items():
+        print(f"  - {key}: {path}")
+    return 0
+
+
+def _cmd_figures(args: argparse.Namespace) -> int:
+    cfg = load_config(Path(args.config_dir) if args.config_dir else None)
+    validate_config(cfg)
+    if args.dry_run:
+        print(f"[DRY RUN] Stage=figures manifests_dir={cfg.paths.manifests_dir}")
+        print(f"[DRY RUN] results_dir={cfg.paths.results_dir}")
+        return 0
+
+    from sqli_fusion.evaluation.figures import generate_all_figures
+
+    rendered = generate_all_figures(cfg)
+    print(f"Step 6 Figures Complete | rendered={len(rendered)}")
+    for key, path in rendered.items():
+        print(f"  - {key}: {path}")
+    return 0
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -338,11 +398,13 @@ def build_parser() -> argparse.ArgumentParser:
     train_p.add_argument("--models", nargs="+", default=None)
     train_p.add_argument("--protocol", default="std")
     train_p.add_argument("--seed", type=int, action="append", default=None)
+    train_p.add_argument("--max-steps", type=int, default=None)
     train_p.add_argument("--resume", action="store_true")
     train_p.add_argument("--dry-run", action="store_true")
 
     eval_p = sub.add_parser("evaluate", help="Step 5: Calibration, bootstrapping, and tables.")
     eval_p.add_argument("--protocol", default="std")
+    eval_p.add_argument("--allow-mixed-hashes", action="store_true")
     eval_p.add_argument("--dry-run", action="store_true")
 
     fig_p = sub.add_parser("figures", help="Step 6: Render Fig. 1 and Fig. 2.")
@@ -362,12 +424,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         return _cmd_audit(args)
     if args.command == "probe":
         return _cmd_probe(args)
-    stage_steps = {
-        "train": "Step 3–4",
-        "evaluate": "Step 5",
-        "figures": "Step 6",
-    }
-    return _cmd_stub_stage(args, args.command, stage_steps[args.command])
+    if args.command == "train":
+        return _cmd_train(args)
+    if args.command == "evaluate":
+        return _cmd_evaluate(args)
+    return _cmd_figures(args)
 
 
 __all__ = ["SUITE_TRAINING_MODELS", "build_parser", "main"]
